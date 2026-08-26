@@ -19,3 +19,9 @@ of an event manager for a small amateur band. Main functional features are
 * If social media visitors change their queing status, the email is sent to admin
   of the NAAD manager,
 * The admin can sent an email to all registered visitors of a concert.
+
+## Development
+
+This plugin is built agentically with opencode. See
+[docs/agentic-dev.md](docs/agentic-dev.md) for agent design notes and open
+architecture questions.
