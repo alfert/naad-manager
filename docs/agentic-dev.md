@@ -11,13 +11,14 @@ not workflow roles.
 
 ## Proposed agents (TODO)
 
-- [ ] `wp-plugin-builder` (main build agent, WP-specialized)
-  - System prompt encodes WordPress conventions: hooks, capability checks,
-    nonce verification, `$wpdb->prepare()`, sanitize/escape discipline, i18n,
-    plugin header, settings API.
-- [ ] `reviewer` (read-only security/correctness pass)
-  - Targets the classic WP failure modes: SQL injection, XSS, CSRF, capability
-    bypass. Focus on registration form, overflow queue, admin email blast.
+- [x] `wp-plugin-builder` (primary build agent, WP-specialized) ->
+  `.opencode/agent/wp-plugin-builder.md`. System prompt encodes WordPress
+  conventions: hooks, capability checks, nonce verification, `$wpdb->prepare()`,
+  sanitize/escape discipline, i18n, `dbDelta` schema. Cannot commit/push.
+- [x] `reviewer` (read-only security/correctness pass) ->
+  `.opencode/agent/reviewer.md`. Targets WP failure modes: SQL injection, XSS,
+  CSRF, capability bypass. Focus on registration form, overflow queue, email
+  blast. `edit: deny`.
 - [x] `explore` (built-in) - keep for codebase navigation.
 
 Deliberately NOT adding: separate tester / planner / docs agents. Ceremony at
