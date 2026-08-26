@@ -31,11 +31,10 @@ this scale.
   it is testable/mockable.
 - Two visitor types (email vs social-media): branching notification logic.
 
-## Open architecture questions (resolve first)
+Architecture (data model, queue mechanics, storage) lives in
+[architecture.md](architecture.md).
 
-- [ ] Testing: PHPUnit + WP test harness? (lean yes to tests, no to a separate
-  test agent)
-- [ ] Data storage: custom `$wpdb` tables (proper for queue ordering) vs custom
-  post types?
-- [ ] Scope of "agentic": autonomous git commits/PRs, or code generation with
-  human driving?
+## Agentic scope
+
+Code generation, human drives git. Agents write/edit code and run tests; Klaus
+reviews and handles all commits/PRs.

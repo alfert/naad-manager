@@ -23,5 +23,5 @@ of an event manager for a small amateur band. Main functional features are
 ## Development
 
 This plugin is built agentically with opencode. See
-[docs/agentic-dev.md](docs/agentic-dev.md) for agent design notes and open
-architecture questions.
+[docs/agentic-dev.md](docs/agentic-dev.md) for the agentic approach and
+[docs/architecture.md](docs/architecture.md) for the plugin architecture.
