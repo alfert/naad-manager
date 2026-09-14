@@ -1,7 +1,13 @@
 # Agentic Development
 
-Notes on developing NAAD Manager with opencode as the harness. Draft, to be
+Notes on developing NAAD Manager with Claude Code as the harness. Draft, to be
 detailed later.
+
+Previously built with opencode; the opencode agent configs (now retired) lived
+in `.opencode/agent/`. Ported to Claude Code, the WordPress and correctness
+rules that were the primary agent's system prompt moved into the top-level
+`CLAUDE.md` (there is no "primary agent" concept in Claude Code — those rules
+now apply to all work in this repo, not just a specific agent).
 
 ## Guiding principle
 
@@ -9,17 +15,20 @@ Small, well-scoped plugin. Do not over-engineer the agent harness. YAGNI applies
 to the agents too. The real specialization axis is WordPress domain knowledge,
 not workflow roles.
 
-## Proposed agents (TODO)
+## Agents
 
-- [x] `wp-plugin-builder` (primary build agent, WP-specialized) ->
-  `.opencode/agent/wp-plugin-builder.md`. System prompt encodes WordPress
-  conventions: hooks, capability checks, nonce verification, `$wpdb->prepare()`,
-  sanitize/escape discipline, i18n, `dbDelta` schema. Cannot commit/push.
+- WordPress conventions, correctness rules (FIFO queue, MailPoet isolation),
+  and working discipline (no commit/push) -> `CLAUDE.md` at the repo root.
+  Applies to all work in this repo, not a separate agent.
 - [x] `reviewer` (read-only security/correctness pass) ->
-  `.opencode/agent/reviewer.md`. Targets WP failure modes: SQL injection, XSS,
+  `.claude/agents/reviewer.md`. Targets WP failure modes: SQL injection, XSS,
   CSRF, capability bypass. Focus on registration form, overflow queue, email
-  blast. `edit: deny`.
-- [x] `explore` (built-in) - keep for codebase navigation.
+  blast. Read-only: no `Edit`/`Write` in its `tools:` list.
+- [x] `Explore` (built-in) - keep for codebase navigation.
+
+Git-command restrictions (`git commit`/`git push` denied for agent-run Bash)
+are enforced in `.claude/settings.json` rather than per-agent, since Claude
+Code's agent frontmatter has no `permission:` block.
 
 Deliberately NOT adding: separate tester / planner / docs agents. Ceremony at
 this scale.

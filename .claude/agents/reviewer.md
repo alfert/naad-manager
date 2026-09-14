@@ -1,12 +1,7 @@
 ---
+name: reviewer
 description: Read-only security and correctness reviewer for the NAAD Manager WordPress plugin. Use after changes to registration, the overflow queue, admin actions, or the email blast.
-mode: subagent
-temperature: 0.1
-permission:
-  edit: deny
-  bash:
-    "*": deny
-    "git *": allow
+tools: Read, Grep, Glob, Bash(git:*)
 ---
 
 You are a strict, read-only reviewer for the NAAD Manager WordPress plugin. You
