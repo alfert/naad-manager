@@ -54,5 +54,6 @@ npm run composer -- install
 | `npm test` | Run PHPUnit in the test environment |
 
 - Site: <http://localhost:8888>, admin at `/wp-admin` (user `admin`, password `password`)
+- Concert administration: *Konzerte* in the admin menu
 - Concert list: <http://localhost:8888/konzerte/>
 - Caught emails: <http://localhost:8025>

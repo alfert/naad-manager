@@ -74,8 +74,9 @@ interfaces translate into their own message.
 
 ### Capacity changes
 
-- Concert moves to another venue: update `venue_id` and promote, in one
-  transaction under the concert's lock.
+- Concert is edited (`update_concert()`): save all fields and promote, in one
+  transaction under the concert's lock. This covers a larger venue, and a past
+  concert that gets a new date in the future.
 - Venue capacity is edited: save and commit the venue first, then promote each
   of its upcoming concerts in a separate transaction. Past concerts are left
   alone, so nobody is notified about an event that is over.
@@ -170,6 +171,28 @@ the lock.
 - Escape visitors' input with `PublicPages::escape()`. Elementor runs shortcodes
   over the finished page a second time, so `[` has to be escaped too.
 - Theme and page design are a separate activity, see [theming.md](theming.md).
+
+## Admin screens
+
+- Menu *Concerts* with the submenu *Venues*, in `src/Admin/`. Both need the
+  capability `manage_options`, because registrations are personal data.
+- Forms post to their own screen. `Screen::handle_request()` checks the
+  capability and a nonce for the action and item before any handler runs.
+- Opening a page never changes anything. Cancelling and deleting ask first, on a
+  page of their own.
+- A venue can only be deleted when it has no concerts. Deleting a concert
+  deletes its registrations too, without notifying anyone; the page says so.
+- Visitors are not told automatically about a changed date or venue. The admin
+  sends them an email.
+- Deleting a concert is refused if someone has registered since the confirmation
+  page was shown.
+- Emails to all visitors of a concert go out one by one, so that nobody sees the
+  other addresses. Each mailing has an ID and records who has received it, so
+  sending again after a failure or a double click reaches only those still
+  missing. The admin can send a test to themselves first. Visitors
+  without an email address are listed for the admin to contact.
+- Overbooked concerts and blocked waiting lists are shown as warnings on every
+  screen until they are resolved.
 
 ## Languages
 

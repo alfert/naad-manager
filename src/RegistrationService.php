@@ -69,10 +69,6 @@ final class RegistrationService {
 
 				$fits = ! $this->waiting( (int) $concert->id ) && $seats <= $capacity - $this->confirmed_seats( (int) $concert->id );
 
-				$last_pos = $this->read_var(
-					$wpdb->prepare( 'SELECT COALESCE(MAX(queue_pos), 0) FROM %i WHERE concert_id = %d', Schema::registrations_table(), $concert->id )
-				);
-
 				$this->must_succeed(
 					$wpdb->insert(
 						Schema::registrations_table(),
@@ -83,7 +79,7 @@ final class RegistrationService {
 							'contact'      => $contact,
 							'seats'        => $seats,
 							'status'       => $fits ? Registration::CONFIRMED : Registration::OVERFLOW,
-							'queue_pos'    => $last_pos + 1,
+							'queue_pos'    => $this->last_position( (int) $concert->id ) + 1,
 							'cancel_token' => bin2hex( random_bytes( 16 ) ),
 							'created_at'   => current_time( 'mysql', true ),
 						)
@@ -95,7 +91,9 @@ final class RegistrationService {
 		);
 
 		if ( ! $is_new ) {
-			$this->notify( 'already_registered', $registration );
+			if ( ! $by_admin ) {
+				$this->notify( 'already_registered', $registration );
+			}
 			throw new RegistrationException( RegistrationException::ALREADY_REGISTERED, "Registration {$registration->id} already uses this email address." );
 		}
 
@@ -160,23 +158,63 @@ final class RegistrationService {
 	}
 
 	/**
-	 * Moves a concert to another venue and promotes if there is more room.
+	 * All registrations for a concert: confirmed, waiting, cancelled, each in queue order.
 	 *
+	 * @return Registration[]
+	 */
+	public function for_concert( int $concert_id ): array {
+		global $wpdb;
+
+		return array_map(
+			array( Registration::class, 'from_row' ),
+			$this->read_rows( $wpdb->prepare( 'SELECT * FROM %i WHERE concert_id = %d ORDER BY status, queue_pos', Schema::registrations_table(), $concert_id ) )
+		);
+	}
+
+	/**
+	 * Deletes a concert with all its registrations. Nobody is notified.
+	 *
+	 * @param int $last_seen Highest queue position the admin has seen.
+	 * @throws RegistrationException If the concert does not exist, or if someone
+	 *                               has registered since.
+	 */
+	public function delete_concert( int $concert_id, int $last_seen ): void {
+		$this->with_locked_concert(
+			$concert_id,
+			function ( object $concert ) use ( $last_seen ): void {
+				global $wpdb;
+
+				if ( $this->last_position( (int) $concert->id ) > $last_seen ) {
+					throw new RegistrationException( RegistrationException::CHANGED, "Someone has registered for concert {$concert->id} in the meantime." );
+				}
+
+				$this->must_succeed( $wpdb->delete( Schema::registrations_table(), array( 'concert_id' => $concert->id ) ) );
+				$this->must_succeed( $wpdb->delete( Schema::concerts_table(), array( 'id' => $concert->id ) ) );
+			}
+		);
+	}
+
+	/**
+	 * Changes a concert and promotes if there is more room now, or if it is not
+	 * over any more.
+	 *
+	 * @param string $event_date Local time as Y-m-d H:i:s.
 	 * @throws RegistrationException If the concert or venue does not exist.
 	 */
-	public function move_concert( int $concert_id, int $venue_id ): void {
+	public function update_concert( int $concert_id, string $name, int $venue_id, string $event_date, bool $open ): void {
 		$promoted = $this->with_locked_concert(
 			$concert_id,
-			function ( object $concert ) use ( $venue_id ): array {
+			function ( object $concert ) use ( $name, $venue_id, $event_date, $open ): array {
 				global $wpdb;
 
 				// Fails if the venue does not exist. The lock makes a simultaneous capacity
 				// change wait, so that venue_capacity_changed() then sees this concert.
 				$this->capacity( $venue_id, true );
-				$this->must_succeed( $wpdb->update( Schema::concerts_table(), array( 'venue_id' => $venue_id ), array( 'id' => $concert->id ) ) );
-				$concert->venue_id = $venue_id;
 
-				return $this->promote( $concert );
+				$row = array( 'name' => $name, 'venue_id' => $venue_id, 'event_date' => $event_date, 'registration_open' => (int) $open );
+				$this->must_succeed( $wpdb->update( Schema::concerts_table(), $row, array( 'id' => $concert->id ) ) );
+
+				return $this->promote( (object) array_merge( (array) $concert, $row ) );
 			}
 		);
 
@@ -294,6 +332,12 @@ final class RegistrationService {
 		return $this->read_var(
 			$wpdb->prepare( 'SELECT COALESCE(SUM(seats), 0) FROM %i WHERE concert_id = %d AND status = %s', Schema::registrations_table(), $concert_id, Registration::CONFIRMED )
 		);
+	}
+
+	private function last_position( int $concert_id ): int {
+		global $wpdb;
+
+		return $this->read_var( $wpdb->prepare( 'SELECT COALESCE(MAX(queue_pos), 0) FROM %i WHERE concert_id = %d', Schema::registrations_table(), $concert_id ) );
 	}
 
 	/**

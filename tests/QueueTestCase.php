@@ -5,6 +5,7 @@
  * @package NaadManager
  */
 
+use NaadManager\Concerts;
 use NaadManager\Notifier;
 use NaadManager\Registration;
 use NaadManager\RegistrationService;
@@ -82,6 +83,12 @@ abstract class QueueTestCase extends WP_UnitTestCase {
 
 	protected function register( int $concert_id, string $name, int $seats ): Registration {
 		return $this->service->register( $concert_id, $name, strtolower( $name ) . '@example.test', null, $seats );
+	}
+
+	/** Moves a concert without changing anything else. */
+	protected function move( int $concert_id, int $venue_id ): void {
+		$concert = Concerts::find( $concert_id );
+		$this->service->update_concert( $concert_id, $concert->name, $venue_id, $concert->event_date, (bool) $concert->registration_open );
 	}
 
 	/** @return string[] Status by name, in queue order. */

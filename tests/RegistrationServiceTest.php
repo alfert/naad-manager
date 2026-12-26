@@ -5,6 +5,7 @@
  * @package NaadManager
  */
 
+use NaadManager\Concerts;
 use NaadManager\Notifier;
 use NaadManager\Registration;
 use NaadManager\RegistrationException;
@@ -190,7 +191,7 @@ class RegistrationServiceTest extends QueueTestCase {
 		$this->register( $concert, 'A', 2 );
 		$this->register( $concert, 'B', 2 );
 
-		$this->service->move_concert( $concert, $this->venue( 4 ) );
+		$this->move( $concert, $this->venue( 4 ) );
 
 		$this->assertSame( array( 'A' => 'confirmed', 'B' => 'confirmed' ), $this->statuses( $concert ) );
 	}
@@ -200,7 +201,7 @@ class RegistrationServiceTest extends QueueTestCase {
 		$this->register( $concert, 'A', 4 );
 		$this->register( $concert, 'B', 1 );
 
-		$this->service->move_concert( $concert, $this->venue( 2 ) );
+		$this->move( $concert, $this->venue( 2 ) );
 
 		$this->assertSame( array( 'A' => 'confirmed', 'B' => 'overflow' ), $this->statuses( $concert ) );
 	}
@@ -272,7 +273,7 @@ class RegistrationServiceTest extends QueueTestCase {
 		return array(
 			'register' => array( fn( $service, $concert ) => $service->register( $concert, 'C', 'c@example.test', null, 1 ) ),
 			'cancel'   => array( fn( $service, $concert, $first ) => $service->cancel( $first ) ),
-			'move'     => array( fn( $service, $concert, $first, $larger ) => $service->move_concert( $concert, $larger ) ),
+			'move'     => array( fn( $service, $concert, $first, $larger ) => $service->update_concert( $concert, 'Concert', $larger, '2090-01-01 19:30:00', true ) ),
 		);
 	}
 
@@ -326,10 +327,21 @@ class RegistrationServiceTest extends QueueTestCase {
 			return $sql;
 		};
 		add_filter( 'query', $save );
-		$this->service->move_concert( $concert, $target );
+		$this->move( $concert, $target );
 		remove_filter( 'query', $save );
 
 		$this->assertFalse( $saved, 'The capacity must not change while the move is running.' );
+	}
+
+	public function test_postponing_a_past_concert_promotes() {
+		$concert = $this->concert( $this->venue( 2 ), '-1 day' );
+		$first   = $this->service->register( $concert, 'A', 'a@example.test', null, 2, true );
+		$this->service->register( $concert, 'B', 'b@example.test', null, 2, true );
+		$this->service->cancel( $first->id );
+
+		$this->service->update_concert( $concert, 'Concert', (int) Concerts::find( $concert )->venue_id, '2090-01-01 19:30:00', true );
+
+		$this->assertSame( array( 'A' => 'cancelled', 'B' => 'confirmed' ), $this->statuses( $concert ) );
 	}
 
 	public function test_nobody_is_promoted_in_a_past_concert() {
@@ -342,7 +354,7 @@ class RegistrationServiceTest extends QueueTestCase {
 		}
 
 		$this->service->cancel( $first[ $cancelled ]->id );
-		$this->service->move_concert( $moved, $this->venue( 4 ) );
+		$this->move( $moved, $this->venue( 4 ) );
 
 		$this->assertSame( array( 'A' => 'cancelled', 'B' => 'overflow' ), $this->statuses( $cancelled ) );
 		$this->assertSame( array( 'A' => 'confirmed', 'B' => 'overflow' ), $this->statuses( $moved ) );

@@ -22,6 +22,8 @@ final class RegistrationException extends \RuntimeException {
 	public const OVER_SEAT_LIMIT    = 'over_seat_limit';
 	/** More seats than the venue has in total. */
 	public const TOO_MANY_SEATS     = 'too_many_seats';
+	/** Someone else changed the data in the meantime. */
+	public const CHANGED            = 'changed';
 	public const DATABASE_FAILED    = 'database_failed';
 
 	private string $reason;

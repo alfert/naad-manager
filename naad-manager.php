@@ -36,6 +36,19 @@ add_action(
 		load_plugin_textdomain( 'naad-manager', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
 
 		\NaadManager\PageSettings::register();
-		( new \NaadManager\PublicPages( new \NaadManager\RegistrationService( new \NaadManager\EmailNotifier() ) ) )->register();
+
+		$emails  = new \NaadManager\EmailNotifier();
+		$service = new \NaadManager\RegistrationService( $emails );
+		( new \NaadManager\PublicPages( $service ) )->register();
+
+		if ( is_admin() ) {
+			add_action(
+				'admin_menu',
+				static function () use ( $service, $emails ) {
+					( new \NaadManager\Admin\ConcertsScreen( $service, $emails ) )->add_page();
+					( new \NaadManager\Admin\VenuesScreen( $service ) )->add_page();
+				}
+			);
+		}
 	}
 );

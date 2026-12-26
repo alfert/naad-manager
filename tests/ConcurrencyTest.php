@@ -84,6 +84,20 @@ class ConcurrencyTest extends QueueTestCase {
 		}
 	}
 
+	public function test_deleting_never_loses_a_simultaneous_registration() {
+		global $wpdb;
+		$venue = $this->venue( 5 );
+		for ( $round = 0; $round < self::ROUNDS; $round++ ) {
+			$concert = $this->concert( $venue );
+			$answers = $this->run_at_once( fn( int $i ) => 0 === $i ? "delete {$concert}" : "register {$concert} V{$i}" );
+
+			$registered = count( array_keys( $answers, 'confirmed', true ) );
+			$this->assertSame( 'deleted' === $answers[0] ? 0 : self::WORKERS - 1, $registered );
+			$this->assertCount( $registered, $this->statuses( $concert ) );
+			$this->assertSame( 'deleted' === $answers[0], null === NaadManager\Concerts::find( $concert ) );
+		}
+	}
+
 	private function sorted_counts( array $answers ): array {
 		$counts = array_count_values( $answers );
 		ksort( $counts );

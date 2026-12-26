@@ -73,6 +73,29 @@ final class EmailNotifier implements Notifier {
 	}
 
 	/**
+	 * Sends a message written by an admin to one visitor who has an email address.
+	 */
+	public function send_message( Registration $registration, string $subject, string $message ): bool {
+		$concert = Concerts::find( $registration->concert_id );
+		if ( ! $concert || null === $registration->email ) {
+			return false;
+		}
+
+		$switched = switch_to_locale( get_locale() );
+		try {
+			if ( Registration::OVERFLOW === $registration->status ) {
+				$message .= "\n\n" . __( 'You are still on the waiting list and have no reserved seats yet.', 'naad-manager' );
+			}
+
+			return wp_mail( $registration->email, $subject, $this->visitor_message( $registration, $concert, $message ) );
+		} finally {
+			if ( $switched ) {
+				restore_previous_locale();
+			}
+		}
+	}
+
+	/**
 	 * @param callable $texts Returns the subject and the main sentence. Called after switching the language.
 	 */
 	private function send( Registration $registration, callable $texts ): void {

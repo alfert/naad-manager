@@ -64,7 +64,7 @@ final class PublicPages {
 	}
 
 	public function handle_request(): void {
-		$action = $this->text( $_POST, self::ACTION ); // phpcs:ignore WordPress.Security.NonceVerification -- checked by each handler.
+		$action = Input::text( $_POST, self::ACTION ); // phpcs:ignore WordPress.Security.NonceVerification -- checked by each handler.
 		if ( 'register' === $action ) {
 			$this->handle_registration();
 		} elseif ( 'cancel' === $action ) {
@@ -73,23 +73,23 @@ final class PublicPages {
 	}
 
 	private function handle_registration(): void {
-		$concert_id  = absint( $this->text( $_POST, self::CONCERT ) );
+		$concert_id  = absint( Input::text( $_POST, self::CONCERT ) );
 		$this->input = array(
 			'concert' => $concert_id,
 			// The name is emailed to an address that may belong to someone else. A space
 			// after every dot keeps mail programs from turning "spam.com" into a link.
-			'name'    => trim( preg_replace( '/\.(?=\S)/', '. ', $this->text( $_POST, 'naad_name' ) ) ),
-			'email'   => $this->text( $_POST, 'naad_email' ),
-			'seats'   => absint( $this->text( $_POST, 'naad_seats' ) ),
+			'name'    => trim( preg_replace( '/\.(?=\S)/', '. ', Input::text( $_POST, 'naad_name' ) ) ),
+			'email'   => Input::text( $_POST, 'naad_email' ),
+			'seats'   => absint( Input::text( $_POST, 'naad_seats' ) ),
 		);
 
-		if ( ! wp_verify_nonce( $this->text( $_POST, self::NONCE ), 'naad_register_' . $concert_id ) ) {
+		if ( ! wp_verify_nonce( Input::text( $_POST, self::NONCE ), 'naad_register_' . $concert_id ) ) {
 			$this->error = __( 'The form has expired. Please send it again.', 'naad-manager' );
 			return;
 		}
 
 		// The hidden field is only filled in by bots.
-		if ( '' !== $this->text( $_POST, 'naad_website' ) || preg_match( '~://|@~', $this->input['name'] )
+		if ( '' !== Input::text( $_POST, 'naad_website' ) || preg_match( '~://|@~', $this->input['name'] )
 			|| mb_strlen( $this->input['name'] ) > self::MAX_NAME_LENGTH || '' === $this->input['email']
 		) {
 			$this->error = $this->error_message( RegistrationException::INVALID_INPUT );
@@ -118,7 +118,7 @@ final class PublicPages {
 
 	/** Limits mass registrations and mass emails from one internet address. */
 	private function may_attempt(): bool {
-		$key      = 'naad_attempts_' . wp_hash( $this->text( $_SERVER, 'REMOTE_ADDR' ) );
+		$key      = 'naad_attempts_' . wp_hash( Input::text( $_SERVER, 'REMOTE_ADDR' ) );
 		$attempts = (int) get_transient( $key );
 		if ( $attempts >= self::MAX_ATTEMPTS ) {
 			return false;
@@ -130,11 +130,11 @@ final class PublicPages {
 
 	private function handle_cancellation(): void {
 		try {
-			$registration = $this->service->find_by_token( $this->text( $_GET, self::TOKEN ) );
+			$registration = $this->service->find_by_token( Input::text( $_GET, self::TOKEN ) );
 			if ( ! $registration ) {
 				return; // The page explains that the link is not valid.
 			}
-			if ( ! wp_verify_nonce( $this->text( $_POST, self::NONCE ), 'naad_cancel_' . $registration->id ) ) {
+			if ( ! wp_verify_nonce( Input::text( $_POST, self::NONCE ), 'naad_cancel_' . $registration->id ) ) {
 				$this->error = __( 'The form has expired. Please send it again.', 'naad-manager' );
 				return;
 			}
@@ -190,7 +190,7 @@ final class PublicPages {
 		wp_enqueue_style( 'naad-manager' );
 
 		$atts       = shortcode_atts( array( 'concert' => 0 ), $atts, 'naad_registration' );
-		$requested  = absint( $this->text( $_GET, self::CONCERT ) );
+		$requested  = absint( Input::text( $_GET, self::CONCERT ) );
 		$concert_id = absint( $atts['concert'] ) ?: ( $this->input['concert'] ?? $requested );
 
 		if ( ! $concert_id ) {
@@ -204,7 +204,7 @@ final class PublicPages {
 
 		$html = '<div class="naad-concert">' . $this->concert_details( $concert ) . '</div>';
 
-		$result = $requested === $concert_id && isset( $_GET[ self::RESULT ] ) ? $this->text( $_COOKIE, self::COOKIE . $concert_id ) : '';
+		$result = $requested === $concert_id && isset( $_GET[ self::RESULT ] ) ? Input::text( $_COOKIE, self::COOKIE . $concert_id ) : '';
 		if ( Registration::CONFIRMED === $result ) {
 			return $html . $this->message( __( 'Thank you! Your seats are reserved. You will receive an email with the details. If it does not arrive, please contact us.', 'naad-manager' ) );
 		}
@@ -232,11 +232,11 @@ final class PublicPages {
 		$this->prevent_caching();
 		wp_enqueue_style( 'naad-manager' );
 
-		if ( Registration::CANCELLED === $this->text( $_GET, self::RESULT ) ) {
+		if ( Registration::CANCELLED === Input::text( $_GET, self::RESULT ) ) {
 			return $this->message( __( 'Your registration has been cancelled. Thank you for letting us know!', 'naad-manager' ) );
 		}
 
-		$token = $this->text( $_GET, self::TOKEN );
+		$token = Input::text( $_GET, self::TOKEN );
 		if ( '' === $token ) {
 			return $this->message( __( 'To cancel, please open the link in your confirmation email.', 'naad-manager' ) );
 		}
@@ -350,11 +350,6 @@ final class PublicPages {
 		$day = \DateTimeImmutable::createFromFormat( '!Y-m-d', $value );
 
 		return $day && $day->format( 'Y-m-d' ) === $value ? $day->modify( $change )->format( 'Y-m-d H:i:s' ) : null;
-	}
-
-	/** One submitted value as clean text; arrays and missing values become ''. */
-	private function text( array $source, string $key ): string {
-		return isset( $source[ $key ] ) && is_string( $source[ $key ] ) ? sanitize_text_field( wp_unslash( $source[ $key ] ) ) : '';
 	}
 
 	/** Forms contain a nonce that expires; page caches know this constant. */
