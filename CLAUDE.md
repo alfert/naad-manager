@@ -18,7 +18,7 @@ NAAD Manager is a WordPress plugin for concert/venue management for a small amat
 - *Venues* have a name, address, and capacity.
 - A *concert* is an event at a venue with a name and date, optionally open for visitor self-registration.
 - Visitors register with name, email, and a number of seats. Registration checks venue capacity.
-- Overbooked registrations go into a FIFO **overflow list**; canceling a confirmed registration promotes the queue head.
+- Overbooked registrations go into a FIFO **overflow list**; canceling a registration promotes from the queue head as far as seats allow.
 - Admin UI does CRUD on venues/concerts, a public concerts list (with date range), and public registration/cancellation forms.
 - Notifications: email visitors via **MailPoet**; visitors without email (social-media contacts) are managed via the admin UI, and status changes for them notify the NAAD admin instead.
 - Admin can email all registered visitors of a concert.
@@ -26,11 +26,12 @@ NAAD Manager is a WordPress plugin for concert/venue management for a small amat
 ## Architecture (resolved — see docs/architecture.md)
 
 - **Storage**: custom `$wpdb` tables (not custom post types) — needed for FIFO queue ordering, capacity checks, and concurrency-safe updates. Three tables, prefix `{$wpdb->prefix}naad_`, InnoDB: `naad_venues`, `naad_concerts`, `naad_registrations` (see architecture.md for exact columns).
-- **Confirmed vs. overflow** status is derived from running-sum-of-seats vs. venue capacity, tracked via a monotonic per-concert `queue_pos`.
+- **Confirmed vs. overflow** status is stored and decided by the queue mechanics below; queue order is a monotonic per-concert `queue_pos`.
 - **FIFO queue mechanics** — the one non-trivial algorithm in this plugin:
-  - Capacity check + promotion must be one atomic transaction using `SELECT ... FOR UPDATE` on the concert's registrations. Never read-then-write without the lock (race condition between concurrent registration/cancellation).
-  - Register: sum confirmed seats; if the new registration fits under capacity → `confirmed`, else → `overflow`.
-  - Cancel a confirmed registration: free its seats, then promote overflow head(s) in `queue_pos` order that fully fit into the freed capacity. **Strict FIFO, head blocks**: if the head doesn't fit, stop — do not skip ahead to a smaller registration behind it. Freed seats may sit empty until a big-enough gap opens.
+  - Capacity check + promotion must be one atomic transaction that first locks the concert's row in `naad_concerts` with `SELECT ... FOR UPDATE` (not its registrations: a new concert has none to lock). Read all state after taking the lock; send notifications only after commit. See "Locking" in architecture.md.
+  - Register: reject requests for more seats than the venue's total capacity (they would block the queue forever). Otherwise `confirmed` only if nobody is in overflow and the seats fit under capacity, else → `overflow`. Newcomers never overtake the queue.
+  - Cancel any registration (confirmed or overflow), then promote overflow head(s) in `queue_pos` order that fully fit into the free capacity. **Strict FIFO, head blocks**: if the head doesn't fit, stop — do not skip ahead to a smaller registration behind it. Freed seats may sit empty until a big-enough gap opens.
+  - Capacity changes (venue edited, concert moved): promote if there is more room; if there is less, keep confirmed registrations and warn the admin. See "Capacity changes" in architecture.md.
   - Fire notifications on every promotion.
 - **MailPoet integration** is isolated behind an interface, never called directly from business logic, so notification logic is unit-testable with a mock.
 - **Testing**: PHPUnit + the WordPress test harness, with integration tests against a WP test DB proving queue/capacity behavior under cancellation and re-registration.

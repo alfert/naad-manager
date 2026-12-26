@@ -23,10 +23,16 @@ behavior before reviewing.
 
 ## Correctness checklist (this plugin's logic)
 
-- Overflow queue: capacity check + promotion is atomic (transaction +
-  `SELECT ... FOR UPDATE`). Flag read-then-write without a lock (race condition).
+- Overflow queue: capacity check + promotion is atomic (transaction whose
+  first query is `SELECT ... FOR UPDATE` on the concert's row in
+  `naad_concerts`). Flag read-then-write without that lock, decisions based on
+  values read before it, and notifications sent before commit.
 - Strict FIFO: promotion never skips the head; if the head does not fit, it
-  stops. Flag skip-ahead logic.
+  stops. Flag skip-ahead logic, including new registrations confirmed while
+  others are waiting.
+- Registrations for more seats than the venue's total capacity are rejected.
+- Promotion runs after every cancellation (confirmed or overflow) and after
+  capacity changes. Reduced capacity never demotes confirmed registrations.
 - Cancellation frees seats and re-promotes correctly; no double-counting or
   lost registrations.
 - MailPoet is behind an interface, not called directly from business logic.
