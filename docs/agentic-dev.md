@@ -17,7 +17,7 @@ not workflow roles.
 
 ## Agents
 
-- WordPress conventions, correctness rules (FIFO queue, MailPoet isolation),
+- WordPress conventions, correctness rules (FIFO queue, notifier interface),
   and working discipline (no commit/push) -> `CLAUDE.md` at the repo root.
   Applies to all work in this repo, not a separate agent.
 - [x] `reviewer` (read-only security/correctness pass) ->
@@ -37,8 +37,8 @@ this scale.
 
 - Overflow FIFO queue: real data model + transactional logic. Race conditions
   on concurrent registration/cancellation. Only non-trivial algorithm in spec.
-- MailPoet integration: uncertain external API. Isolate behind an interface so
-  it is testable/mockable.
+- Notifications: sent with `wp_mail()` behind an interface so they are
+  testable/mockable. No direct MailPoet dependency.
 - Two visitor types (email vs social-media): branching notification logic.
 
 Architecture (data model, queue mechanics, storage) lives in

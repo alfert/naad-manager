@@ -35,8 +35,10 @@ behavior before reviewing.
   capacity changes. Reduced capacity never demotes confirmed registrations.
 - Cancellation frees seats and re-promotes correctly; no double-counting or
   lost registrations.
-- MailPoet is behind an interface, not called directly from business logic.
-- Two visitor types handled: email visitors -> MailPoet; social-media visitors
+- Mail is sent with `wp_mail()` behind the notifier interface, not called
+  directly from business logic. Visitors are never added to a MailPoet list.
+- Visitor emails are built in the site language, not the acting user's.
+- Two visitor types handled: email visitors -> email; social-media visitors
   (no email) -> admin notification.
 
 ## Output format

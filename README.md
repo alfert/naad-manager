@@ -25,6 +25,8 @@ of an event manager for a small amateur band. Main functional features are
 This plugin is built agentically with opencode. See
 [docs/agentic-dev.md](docs/agentic-dev.md) for the agentic approach and
 [docs/architecture.md](docs/architecture.md) for the plugin architecture.
+The planned theme change for the website is described in
+[docs/theming.md](docs/theming.md).
 
 ### Local environment
 
@@ -35,6 +37,7 @@ First-time setup:
 ```sh
 npm install
 npm start
+npm run setup
 npm run test:start
 npm run composer -- install
 ```
@@ -42,6 +45,7 @@ npm run composer -- install
 | Command | Purpose |
 |---|---|
 | `npm start` / `npm stop` | Start or stop the site and the Mailpit mail catcher |
+| `npm run setup` | Set the site to German with Blocksy, Elementor and MailPoet; safe to repeat |
 | `npm run wp -- plugin list` | Run any WP-CLI command on the site |
 | `npm run test:start` / `npm run test:stop` | Start or stop the separate test environment |
 | `npm test` | Run PHPUnit in the test environment |

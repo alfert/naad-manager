@@ -11,7 +11,8 @@ NAAD Manager is a WordPress plugin for concert/venue management for a small amat
 - `npm start` / `npm stop`: dev site on http://localhost:8888 plus Mailpit (caught mail) on http://localhost:8025.
 - `npm run test:start`, then `npm test`: PHPUnit in a separate WordPress environment (port 8889, own database). Filter with `npm test -- -- --filter SmokeTest`.
 - `npm run wp -- <args>`: WP-CLI on the dev site. `npm run composer -- <args>`: Composer in the test environment.
-- `dev/mu-plugins/` is for local development only and must not ship with the plugin.
+- `npm run setup`: after the first `npm start`, sets the dev site to German with Blocksy, Elementor and MailPoet (`dev/setup.sh`). Safe to repeat.
+- `dev/` is for local development only and must not ship with the plugin.
 
 ## Functional spec (from README.md)
 
@@ -20,7 +21,7 @@ NAAD Manager is a WordPress plugin for concert/venue management for a small amat
 - Visitors register with name, email, and a number of seats. Registration checks venue capacity.
 - Overbooked registrations go into a FIFO **overflow list**; canceling a registration promotes from the queue head as far as seats allow.
 - Admin UI does CRUD on venues/concerts, a public concerts list (with date range), and public registration/cancellation forms.
-- Notifications: email visitors via **MailPoet**; visitors without email (social-media contacts) are managed via the admin UI, and status changes for them notify the NAAD admin instead.
+- Notifications: email visitors via `wp_mail()` (MailPoet can deliver these through its own site setting); visitors without email (social-media contacts) are managed via the admin UI, and status changes for them notify the NAAD admin instead.
 - Admin can email all registered visitors of a concert.
 
 ## Architecture (resolved — see docs/architecture.md)
@@ -33,7 +34,9 @@ NAAD Manager is a WordPress plugin for concert/venue management for a small amat
   - Cancel any registration (confirmed or overflow), then promote overflow head(s) in `queue_pos` order that fully fit into the free capacity. **Strict FIFO, head blocks**: if the head doesn't fit, stop — do not skip ahead to a smaller registration behind it. Freed seats may sit empty until a big-enough gap opens.
   - Capacity changes (venue edited, concert moved): promote if there is more room; if there is less, keep confirmed registrations and warn the admin. See "Capacity changes" in architecture.md.
   - Fire notifications on every promotion.
-- **MailPoet integration** is isolated behind an interface, never called directly from business logic, so notification logic is unit-testable with a mock.
+- **Notifications** go through a notifier interface implemented with `wp_mail()`, never called directly from business logic, so they are unit-testable with a mock. No direct MailPoet dependency, and never add concert visitors to a MailPoet list.
+- **Public pages** are shortcodes, independent of theme and page builder (the site uses Elementor). Theming is a separate activity, see docs/theming.md.
+- **Languages**: English source strings, German (`de_DE`, informal "Du") translation shipped in `languages/`. Emails always use the site language.
 - **Testing**: PHPUnit + the WordPress test harness, with integration tests against a WP test DB proving queue/capacity behavior under cancellation and re-registration.
 
 ## WordPress conventions to follow

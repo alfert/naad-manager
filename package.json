@@ -15,6 +15,7 @@
     "test:start": "wp-env start --config=.wp-env.test.json",
     "test:stop": "wp-env stop --config=.wp-env.test.json",
     "composer": "wp-env run --config=.wp-env.test.json cli --env-cwd=wp-content/plugins/naad-manager composer",
-    "test": "wp-env run --config=.wp-env.test.json cli --env-cwd=wp-content/plugins/naad-manager vendor/bin/phpunit"
+    "test": "wp-env run --config=.wp-env.test.json cli --env-cwd=wp-content/plugins/naad-manager vendor/bin/phpunit",
+    "setup": "wp-env run cli bash wp-content/plugins/naad-manager/dev/setup.sh"
   }
 }

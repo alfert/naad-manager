@@ -99,6 +99,32 @@ the lock.
 
 ## Notifications
 
-- Email visitors via MailPoet; social-media visitors (no email) -> notify NAAD
-  admin. Isolate MailPoet behind an interface so it is testable/mockable.
-- MailPoet API specifics deferred until implementation.
+- Send with WordPress's `wp_mail()`, behind a notifier interface so business
+  logic can be tested with a mock.
+- No direct dependency on MailPoet. Its public PHP API manages subscribers and
+  lists but cannot send an email. When its setting to send all of the site's
+  emails is on, messages from `wp_mail()` go through its sending method.
+- Email visitors get the message themselves; for social-media visitors (no
+  email) the NAAD admin is notified instead.
+- Registering for a concert never adds a visitor to a MailPoet list. The
+  newsletter needs separate consent.
+
+## Public pages
+
+- Concert list, registration form and cancellation form are shortcodes, so they
+  work in Elementor (Shortcode widget), in the block editor and in any theme.
+- The plugin does not depend on a theme or page builder. Its markup inherits the
+  theme's fonts and colours, and its own CSS covers layout only.
+- Theme and page design are a separate activity, see [theming.md](theming.md).
+
+## Languages
+
+- Source strings are English, text domain `naad-manager`. A German translation
+  (`de_DE`, informal "Du") ships in `languages/`.
+- Public pages use the site language; admin screens use the language of the
+  user's profile.
+- Emails always use the site language, whoever triggers them (wrap building the
+  message in `switch_to_locale()` / `restore_previous_locale()`).
+- Dates are formatted with `wp_date()` and the site's date settings.
+- Venue and concert names are shown as entered. Switching languages on the
+  public site is out of scope.

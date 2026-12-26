@@ -1,6 +1,14 @@
 {
   "$schema": "https://schemas.wp.org/trunk/wp-env.json",
-  "plugins": [ "." ],
+  "plugins": [
+    ".",
+    "https://downloads.wordpress.org/plugin/elementor.4.4.4.zip",
+    "https://downloads.wordpress.org/plugin/mailpoet.5.48.0.zip"
+  ],
+  "themes": [
+    "https://downloads.wordpress.org/theme/blocksy.2.1.66.zip",
+    "https://downloads.wordpress.org/theme/musicsong.1.2.8.zip"
+  ],
   "testsEnvironment": false,
   "port": 8888,
   "mappings": {
