@@ -1,0 +1,20 @@
+{
+  "name": "naad-manager",
+  "private": true,
+  "description": "Local development tooling for the NAAD Manager WordPress plugin",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "devDependencies": {
+    "@wordpress/env": "^12.4.1"
+  },
+  "scripts": {
+    "start": "docker compose -f compose.mailpit.yaml up -d && wp-env start",
+    "stop": "wp-env stop && docker compose -f compose.mailpit.yaml down",
+    "wp": "wp-env run cli wp",
+    "test:start": "wp-env start --config=.wp-env.test.json",
+    "test:stop": "wp-env stop --config=.wp-env.test.json",
+    "composer": "wp-env run --config=.wp-env.test.json cli --env-cwd=wp-content/plugins/naad-manager composer",
+    "test": "wp-env run --config=.wp-env.test.json cli --env-cwd=wp-content/plugins/naad-manager vendor/bin/phpunit"
+  }
+}

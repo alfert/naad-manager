@@ -1,0 +1,9 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/wp-env.json",
+  "plugins": [ "." ],
+  "testsEnvironment": false,
+  "port": 8888,
+  "mappings": {
+    "wp-content/mu-plugins": "./dev/mu-plugins"
+  }
+}

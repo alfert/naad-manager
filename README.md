@@ -25,3 +25,26 @@ of an event manager for a small amateur band. Main functional features are
 This plugin is built agentically with opencode. See
 [docs/agentic-dev.md](docs/agentic-dev.md) for the agentic approach and
 [docs/architecture.md](docs/architecture.md) for the plugin architecture.
+
+### Local environment
+
+Requires Docker and Node 22.13 or newer. PHP and Composer run inside the containers.
+
+First-time setup:
+
+```sh
+npm install
+npm start
+npm run test:start
+npm run composer -- install
+```
+
+| Command | Purpose |
+|---|---|
+| `npm start` / `npm stop` | Start or stop the site and the Mailpit mail catcher |
+| `npm run wp -- plugin list` | Run any WP-CLI command on the site |
+| `npm run test:start` / `npm run test:stop` | Start or stop the separate test environment |
+| `npm test` | Run PHPUnit in the test environment |
+
+- Site: <http://localhost:8888>, admin at `/wp-admin` (user `admin`, password `password`)
+- Caught emails: <http://localhost:8025>

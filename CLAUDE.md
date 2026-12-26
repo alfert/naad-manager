@@ -4,7 +4,14 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project state
 
-NAAD Manager is a WordPress plugin for concert/venue management for a small amateur band. **The repository is currently pre-implementation**: it contains only planning docs and agent configs (`docs/architecture.md`, `docs/agentic-dev.md`, `.claude/`) — no plugin PHP source, no build tooling, and no tests exist yet. There are no commands to build/lint/test because nothing has been scaffolded. When starting implementation, follow the resolved architecture below rather than re-deciding it.
+NAAD Manager is a WordPress plugin for concert/venue management for a small amateur band. **The repository is currently pre-implementation**: it has planning docs, agent configs, local dev tooling, and a plugin file (`naad-manager.php`) with only a header and version constant. No features exist yet. When starting implementation, follow the resolved architecture below rather than re-deciding it.
+
+## Commands
+
+- `npm start` / `npm stop`: dev site on http://localhost:8888 plus Mailpit (caught mail) on http://localhost:8025.
+- `npm run test:start`, then `npm test`: PHPUnit in a separate WordPress environment (port 8889, own database). Filter with `npm test -- -- --filter SmokeTest`.
+- `npm run wp -- <args>`: WP-CLI on the dev site. `npm run composer -- <args>`: Composer in the test environment.
+- `dev/mu-plugins/` is for local development only and must not ship with the plugin.
 
 ## Functional spec (from README.md)
 

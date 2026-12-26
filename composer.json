@@ -1,0 +1,17 @@
+{
+  "name": "naad/naad-manager",
+  "description": "Concert and venue management for a small amateur band",
+  "type": "wordpress-plugin",
+  "require": {
+    "php": ">=7.4"
+  },
+  "require-dev": {
+    "phpunit/phpunit": "^9.6",
+    "yoast/phpunit-polyfills": "^4.0"
+  },
+  "config": {
+    "platform": {
+      "php": "7.4"
+    }
+  }
+}
