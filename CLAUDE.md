@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project state
 
-NAAD Manager is a WordPress plugin for concert/venue management for a small amateur band. **The repository is currently pre-implementation**: it has planning docs, agent configs, local dev tooling, and a plugin file (`naad-manager.php`) with only a header and version constant. No features exist yet. When starting implementation, follow the resolved architecture below rather than re-deciding it.
+NAAD Manager is a WordPress plugin for concert/venue management for a small amateur band. **The plugin is at the start of implementation**: it has planning docs, agent configs, local dev tooling, and the database tables (`src/Schema.php`, loaded by `naad-manager.php`). No user-facing features exist yet. When starting implementation, follow the resolved architecture below rather than re-deciding it.
 
 ## Commands
 
@@ -12,6 +12,7 @@ NAAD Manager is a WordPress plugin for concert/venue management for a small amat
 - `npm run test:start`, then `npm test`: PHPUnit in a separate WordPress environment (port 8889, own database). Filter with `npm test -- -- --filter SmokeTest`.
 - `npm run wp -- <args>`: WP-CLI on the dev site. `npm run composer -- <args>`: Composer in the test environment.
 - `npm run setup`: after the first `npm start`, sets the dev site to German with Blocksy, Elementor and MailPoet (`dev/setup.sh`). Safe to repeat.
+- `npm run seed`: demo venues, concerts and registrations for the dev site (`dev/seed.php`); refuses if data exists. `npm run seed -- reset` deletes all plugin data first.
 - `dev/` is for local development only and must not ship with the plugin.
 
 ## Functional spec (from README.md)

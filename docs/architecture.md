@@ -18,7 +18,12 @@ Architecture of the NAAD Manager WordPress plugin. Draft, to be detailed later.
 
 ## Data model
 
-Three custom tables, prefix `{$wpdb->prefix}naad_`, InnoDB.
+Three custom tables, prefix `{$wpdb->prefix}naad_`, InnoDB. Defined in
+`src/Schema.php`; the installed version is stored in the option
+`naad_db_version` and checked on every request, so plugin updates upgrade the
+tables. Increase `Schema::VERSION` with every change to the definitions.
+
+`event_date` is local time in the site's timezone; `created_at` is UTC.
 
 ### naad_venues
 `id` PK, `name`, `address`, `capacity`, `created_at`.
@@ -28,10 +33,11 @@ Three custom tables, prefix `{$wpdb->prefix}naad_`, InnoDB.
 list), `registration_open` (bool), `created_at`.
 
 ### naad_registrations
-`id` PK, `concert_id` (indexed), `name`, `email` (NULL for social-media
+`id` PK, `concert_id`, `name`, `email` (NULL for social-media
 visitors), `contact` (social handle when email is NULL), `seats`, `status`
-ENUM('confirmed','overflow','cancelled') (indexed), `queue_pos` (monotonic
-per-concert seq for FIFO), `created_at`.
+ENUM('confirmed','overflow','cancelled'), `queue_pos` (monotonic per-concert
+seq for FIFO), `created_at`. Unique key on (`concert_id`, `queue_pos`), index on
+(`concert_id`, `status`).
 
 `status` is stored, not recomputed on read. It is decided by the queue mechanics
 below, and a confirmed registration stays confirmed until it is cancelled, even

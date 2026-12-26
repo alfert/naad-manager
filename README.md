@@ -38,6 +38,7 @@ First-time setup:
 npm install
 npm start
 npm run setup
+npm run seed
 npm run test:start
 npm run composer -- install
 ```
@@ -46,6 +47,7 @@ npm run composer -- install
 |---|---|
 | `npm start` / `npm stop` | Start or stop the site and the Mailpit mail catcher |
 | `npm run setup` | Set the site to German with Blocksy, Elementor and MailPoet; safe to repeat |
+| `npm run seed` | Add demo venues, concerts and registrations; `npm run seed -- reset` deletes all existing ones first |
 | `npm run wp -- plugin list` | Run any WP-CLI command on the site |
 | `npm run test:start` / `npm run test:stop` | Start or stop the separate test environment |
 | `npm test` | Run PHPUnit in the test environment |
