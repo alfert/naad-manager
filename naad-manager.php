@@ -6,6 +6,7 @@
  * Requires at least: 6.2
  * Requires PHP:      7.4
  * Text Domain:       naad-manager
+ * Domain Path:       /languages
  *
  * @package NaadManager
  */
@@ -13,8 +14,28 @@
 defined( 'ABSPATH' ) || exit;
 
 define( 'NAAD_MANAGER_VERSION', '0.1.0' );
+define( 'NAAD_MANAGER_FILE', __FILE__ );
 
-require_once __DIR__ . '/src/Schema.php';
+spl_autoload_register(
+	static function ( string $class ) {
+		if ( 0 === strpos( $class, 'NaadManager\\' ) ) {
+			$file = __DIR__ . '/src/' . str_replace( '\\', '/', substr( $class, 12 ) ) . '.php';
+			if ( is_readable( $file ) ) {
+				require $file;
+			}
+		}
+	}
+);
 
 register_activation_hook( __FILE__, array( \NaadManager\Schema::class, 'install' ) );
 add_action( 'plugins_loaded', array( \NaadManager\Schema::class, 'maybe_upgrade' ) );
+
+add_action(
+	'init',
+	static function () {
+		load_plugin_textdomain( 'naad-manager', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
+
+		\NaadManager\PageSettings::register();
+		( new \NaadManager\PublicPages( new \NaadManager\RegistrationService( new \NaadManager\EmailNotifier() ) ) )->register();
+	}
+);

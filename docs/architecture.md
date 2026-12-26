@@ -36,7 +36,8 @@ list), `registration_open` (bool), `created_at`.
 `id` PK, `concert_id`, `name`, `email` (NULL for social-media
 visitors), `contact` (social handle when email is NULL), `seats`, `status`
 ENUM('confirmed','overflow','cancelled'), `queue_pos` (monotonic per-concert
-seq for FIFO), `created_at`. Unique key on (`concert_id`, `queue_pos`), index on
+seq for FIFO), `cancel_token` (secret for the cancellation link, unique),
+`created_at`. Unique key on (`concert_id`, `queue_pos`), index on
 (`concert_id`, `status`).
 
 `status` is stored, not recomputed on read. It is decided by the queue mechanics
@@ -44,6 +45,19 @@ below, and a confirmed registration stays confirmed until it is cancelled, even
 if the capacity later shrinks.
 
 ## FIFO queue mechanics
+
+`src/RegistrationService.php` is the only code that changes registrations or a
+concert's venue. It throws a `RegistrationException` with a reason that user
+interfaces translate into their own message.
+
+- Visitors can register only while registration is open and the concert is not
+  over. Admins can also register visitors when it is closed.
+- Visitors can book at most 5 seats (`RegistrationService::MAX_SEATS`); admins
+  can book more.
+- An email address can have only one active registration per concert. A second
+  attempt is rejected and the visitor gets their cancellation link by email
+  again, at most every 10 minutes. After cancelling, registering again is fine.
+- Nobody is promoted in past concerts.
 
 - Capacity check + promotion are atomic: one InnoDB transaction, serialized per
   concert by a lock on the concert's row (see Locking below).
@@ -97,6 +111,14 @@ Cancellation starts from a registration ID: look up its `concert_id` first
 (it never changes), then start the transaction and re-read the registration
 under the lock. If it is already cancelled, do nothing.
 
+If the database connection drops during the transaction, the change fails as a
+whole. `$wpdb` normally reconnects silently, which would continue without the
+lock, so reconnecting is switched off until the transaction has ended.
+
+Moving a concert also takes a shared lock on the target venue, after the
+concert's lock. A simultaneous capacity change waits for the move and then
+includes the concert.
+
 Different concerts do not block each other. Never lock more than one concert
 per transaction, which avoids deadlocks between concerts.
 
@@ -115,12 +137,38 @@ the lock.
 - Registering for a concert never adds a visitor to a MailPoet list. The
   newsletter needs separate consent.
 
+## Cancellation link
+
+- Every registration has a random `cancel_token`. Emails to the visitor contain
+  a personal link with it, so knowing someone's email address is not enough to
+  cancel for them.
+- Opening the link only shows the registration and a button. The cancellation
+  itself is a POST request with a nonce, because mail scanners and link previews
+  open links automatically.
+- The token is a secret: never log it or show it on other pages.
+
 ## Public pages
 
 - Concert list, registration form and cancellation form are shortcodes, so they
   work in Elementor (Shortcode widget), in the block editor and in any theme.
 - The plugin does not depend on a theme or page builder. Its markup inherits the
   theme's fonts and colours, and its own CSS covers layout only.
+- `[naad_concerts]` lists upcoming concerts. Options: `show="past"` or
+  `show="all"`, `from="2027-01-01"`, `to="2027-12-31"` (inclusive), `limit="3"`.
+- `[naad_registration]` shows the form for the concert chosen in the list, or
+  always for one concert with `concert="3"`.
+- `[naad_cancellation]` is the page that cancellation links open.
+- The admin selects the registration and cancellation pages under *Settings >
+  Reading*. Without them, the list has no registration links and emails ask the
+  visitor to reply instead of containing a link.
+- Forms are handled before output and redirect after success. A hidden field
+  catches simple bots. One internet address can attempt 5 registrations in 10
+  minutes.
+- The visitor's name is sent to an email address that may belong to someone
+  else, so it cannot contain a web or email address, and dots are followed by a
+  space so that mail programs do not create links.
+- Escape visitors' input with `PublicPages::escape()`. Elementor runs shortcodes
+  over the finished page a second time, so `[` has to be escaped too.
 - Theme and page design are a separate activity, see [theming.md](theming.md).
 
 ## Languages

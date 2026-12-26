@@ -37,3 +37,6 @@ if [ "$(wp option get show_on_front)" != "page" ]; then
 	wp option update page_on_front "$id"
 	wp option update show_on_front page
 fi
+
+# Pages with the plugin's shortcodes.
+wp eval-file wp-content/plugins/naad-manager/dev/pages.php

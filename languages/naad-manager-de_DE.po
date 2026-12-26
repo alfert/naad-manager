@@ -1,0 +1,250 @@
+msgid ""
+msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: de_DE\n"
+"Language-Team: \n"
+"Last-Translator: \n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: 2026-12-26T17:27:47+00:00\n"
+"POT-Creation-Date: 2026-12-26T17:23:55+00:00\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Project-Id-Version: NAAD Manager\n"
+"Report-Msgid-Bugs-To: \n"
+"X-Domain: naad-manager\n"
+
+#. Plugin Name of the plugin
+#: naad-manager.php:3
+#: src/PageSettings.php:40
+msgid "NAAD Manager"
+msgstr "NAAD Manager"
+
+#. Description of the plugin
+#: naad-manager.php:4
+msgid "Concert and venue management for a small amateur band."
+msgstr "Konzert- und Veranstaltungsort-Verwaltung für eine kleine Amateurband."
+
+#: src/EmailNotifier.php:27
+#, php-format
+msgid "You are on the waiting list: %s"
+msgstr "Du stehst auf der Warteliste: %s"
+
+#: src/EmailNotifier.php:27
+msgid "there are not enough free seats for you at the moment. You are on the waiting list, and we will email you as soon as seats become free for you."
+msgstr "im Moment sind nicht genug Plätze für dich frei. Du stehst auf der Warteliste, und wir schreiben dir, sobald Plätze für dich frei werden."
+
+#: src/EmailNotifier.php:29
+#, php-format
+msgid "Your registration: %s"
+msgstr "Deine Anmeldung: %s"
+
+#: src/EmailNotifier.php:29
+msgid "your seats are reserved. We look forward to seeing you!"
+msgstr "deine Plätze sind reserviert. Wir freuen uns auf dich!"
+
+#. translators: %s: concert name
+#: src/EmailNotifier.php:47
+#, php-format
+msgid "You are already registered: %s"
+msgstr "Du bist schon angemeldet: %s"
+
+#: src/EmailNotifier.php:49
+msgid "you are already on the waiting list for this concert. Nothing has changed."
+msgstr "du stehst für dieses Konzert schon auf der Warteliste. Es hat sich nichts geändert."
+
+#: src/EmailNotifier.php:50
+msgid "you are already registered for this concert and your seats are reserved. Nothing has changed."
+msgstr "du bist für dieses Konzert schon angemeldet und deine Plätze sind reserviert. Es hat sich nichts geändert."
+
+#. translators: %s: concert name
+#: src/EmailNotifier.php:63
+#, php-format
+msgid "You have seats: %s"
+msgstr "Du hast Plätze: %s"
+
+#: src/EmailNotifier.php:63
+msgid "good news: seats have become free and are now reserved for you. We look forward to seeing you!"
+msgstr "gute Nachrichten: Es sind Plätze frei geworden und jetzt für dich reserviert. Wir freuen uns auf dich!"
+
+#. translators: %s: concert name
+#: src/EmailNotifier.php:71
+#, php-format
+msgid "Your registration is cancelled: %s"
+msgstr "Deine Anmeldung ist storniert: %s"
+
+#: src/EmailNotifier.php:71
+msgid "your registration has been cancelled. Maybe we will see you at another concert!"
+msgstr "deine Anmeldung wurde storniert. Vielleicht sehen wir uns bei einem anderen Konzert!"
+
+#. translators: %s: visitor's name
+#: src/EmailNotifier.php:106
+#, php-format
+msgid "Hello %s,"
+msgstr "Hallo %s,"
+
+#: src/EmailNotifier.php:115
+#, php-format
+msgid ""
+"If you cannot come, please cancel here so that others can have your seats:\n"
+"%s"
+msgstr ""
+"Falls du nicht kommen kannst, melde dich bitte hier ab, damit andere deine Plätze bekommen:\n"
+"%s"
+
+#: src/EmailNotifier.php:116
+msgid "If you cannot come, please reply to this email so that others can have your seats."
+msgstr "Falls du nicht kommen kannst, antworte bitte auf diese E-Mail, damit andere deine Plätze bekommen."
+
+#. translators: 1: visitor's name, 2: social media contact
+#: src/EmailNotifier.php:129
+#, php-format
+msgid "%1$s has no email address. Please pass this message on via %2$s:"
+msgstr "%1$s hat keine E-Mail-Adresse. Bitte gib diese Nachricht über %2$s weiter:"
+
+#. translators: %s: visitor's name
+#: src/EmailNotifier.php:136
+#, php-format
+msgid "Please inform %s"
+msgstr "Bitte informiere %s"
+
+#. translators: %d: number of seats
+#: src/EmailNotifier.php:147
+#, php-format
+msgid "%d seat"
+msgid_plural "%d seats"
+msgstr[0] "%d Platz"
+msgstr[1] "%d Plätze"
+
+#: src/PageSettings.php:36
+msgid "Concert registration page"
+msgstr "Seite für die Konzertanmeldung"
+
+#: src/PageSettings.php:37
+msgid "Concert cancellation page"
+msgstr "Seite für die Konzertabmeldung"
+
+#: src/PageSettings.php:52
+msgid "— Select —"
+msgstr "— Auswählen —"
+
+#. translators: %s: shortcode
+#: src/PageSettings.php:57
+#, php-format
+msgid "The page must contain the shortcode %s."
+msgstr "Die Seite muss den Shortcode %s enthalten."
+
+#: src/PublicPages.php:87
+#: src/PublicPages.php:138
+msgid "The form has expired. Please send it again."
+msgstr "Das Formular ist abgelaufen. Bitte sende es noch einmal ab."
+
+#: src/PublicPages.php:100
+msgid "Too many registrations in a short time. Please try again in a few minutes."
+msgstr "Zu viele Anmeldungen in kurzer Zeit. Bitte versuche es in ein paar Minuten noch einmal."
+
+#: src/PublicPages.php:172
+msgid "There are no past concerts."
+msgstr "Es gibt keine vergangenen Konzerte."
+
+#: src/PublicPages.php:172
+msgid "No concerts are planned at the moment."
+msgstr "Im Moment sind keine Konzerte geplant."
+
+#: src/PublicPages.php:209
+msgid "Thank you! Your seats are reserved. You will receive an email with the details. If it does not arrive, please contact us."
+msgstr "Danke! Deine Plätze sind reserviert. Du bekommst eine E-Mail mit den Details. Falls sie nicht ankommt, melde dich bitte bei uns."
+
+#: src/PublicPages.php:212
+msgid "Thank you! There are not enough free seats for you at the moment, so you are on the waiting list. We will email you as soon as seats become free for you."
+msgstr "Danke! Im Moment sind nicht genug Plätze für dich frei, deshalb stehst du auf der Warteliste. Wir schreiben dir, sobald Plätze für dich frei werden."
+
+#: src/PublicPages.php:225
+msgid "This concert is fully booked. You can join the waiting list."
+msgstr "Dieses Konzert ist ausgebucht. Du kannst dich auf die Warteliste setzen lassen."
+
+#: src/PublicPages.php:236
+msgid "Your registration has been cancelled. Thank you for letting us know!"
+msgstr "Deine Anmeldung wurde storniert. Danke, dass du Bescheid gesagt hast!"
+
+#: src/PublicPages.php:241
+msgid "To cancel, please open the link in your confirmation email."
+msgstr "Um dich abzumelden, öffne bitte den Link in deiner Bestätigungs-E-Mail."
+
+#: src/PublicPages.php:252
+msgid "This link is not valid. Please open the link in your confirmation email."
+msgstr "Dieser Link ist nicht gültig. Bitte öffne den Link in deiner Bestätigungs-E-Mail."
+
+#: src/PublicPages.php:257
+msgid "This registration has already been cancelled."
+msgstr "Diese Anmeldung wurde bereits storniert."
+
+#: src/PublicPages.php:260
+msgid "This concert is already over."
+msgstr "Dieses Konzert ist schon vorbei."
+
+#: src/PublicPages.php:267
+#, php-format
+msgid "Registration for %1$s, %2$d seat"
+msgid_plural "Registration for %1$s, %2$d seats"
+msgstr[0] "Anmeldung für %1$s, %2$d Platz"
+msgstr[1] "Anmeldung für %1$s, %2$d Plätze"
+
+#: src/PublicPages.php:270
+msgid "Cancel registration"
+msgstr "Anmeldung stornieren"
+
+#: src/PublicPages.php:282
+msgid "Name"
+msgstr "Name"
+
+#: src/PublicPages.php:284
+msgid "Email"
+msgstr "E-Mail"
+
+#: src/PublicPages.php:286
+msgid "Number of seats"
+msgstr "Anzahl der Plätze"
+
+#: src/PublicPages.php:293
+msgid "We use your details only for this concert."
+msgstr "Wir verwenden deine Angaben nur für dieses Konzert."
+
+#: src/PublicPages.php:294
+#: src/PublicPages.php:310
+msgid "Join the waiting list"
+msgstr "Auf die Warteliste"
+
+#: src/PublicPages.php:294
+#: src/PublicPages.php:310
+msgid "Register"
+msgstr "Anmelden"
+
+#: src/PublicPages.php:331
+msgid "Please enter your name, a valid email address and the number of seats."
+msgstr "Bitte gib deinen Namen, eine gültige E-Mail-Adresse und die Anzahl der Plätze an."
+
+#: src/PublicPages.php:333
+msgid "This concert does not exist."
+msgstr "Dieses Konzert gibt es nicht."
+
+#: src/PublicPages.php:335
+msgid "Registration for this concert is closed."
+msgstr "Die Anmeldung für dieses Konzert ist geschlossen."
+
+#: src/PublicPages.php:337
+msgid "You are already registered for this concert. You will receive an email with your cancellation link."
+msgstr "Du bist für dieses Konzert schon angemeldet. Du bekommst eine E-Mail mit deinem Abmeldelink."
+
+#. translators: %d: number of seats
+#: src/PublicPages.php:340
+#, php-format
+msgid "You can book up to %d seats. Please contact us if you need more."
+msgstr "Du kannst bis zu %d Plätze buchen. Bitte melde dich bei uns, wenn du mehr brauchst."
+
+#: src/PublicPages.php:342
+msgid "The venue does not have that many seats."
+msgstr "So viele Plätze hat der Veranstaltungsort nicht."
+
+#: src/PublicPages.php:344
+msgid "Something went wrong. Please try again."
+msgstr "Etwas ist schiefgelaufen. Bitte versuche es noch einmal."

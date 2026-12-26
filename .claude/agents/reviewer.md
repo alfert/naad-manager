@@ -33,6 +33,8 @@ behavior before reviewing.
 - Registrations for more seats than the venue's total capacity are rejected.
 - Promotion runs after every cancellation (confirmed or overflow) and after
   capacity changes. Reduced capacity never demotes confirmed registrations.
+- Opening a cancellation link (GET) never cancels; only a POST with a nonce
+  does. Tokens are not logged or shown elsewhere.
 - Cancellation frees seats and re-promotes correctly; no double-counting or
   lost registrations.
 - Mail is sent with `wp_mail()` behind the notifier interface, not called

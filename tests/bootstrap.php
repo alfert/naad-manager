@@ -24,3 +24,4 @@ tests_add_filter(
 );
 
 require $naad_tests_dir . '/includes/bootstrap.php';
+require __DIR__ . '/QueueTestCase.php';

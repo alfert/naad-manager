@@ -22,6 +22,8 @@ if ( in_array( 'reset', $args, true ) ) {
 	foreach ( $tables as $table ) {
 		$wpdb->query( $wpdb->prepare( 'TRUNCATE TABLE %i', $table ) );
 	}
+	// Also forget the limits on repeated emails and registrations.
+	$wpdb->query( "DELETE FROM {$wpdb->options} WHERE option_name LIKE '\_transient\_%naad\_%'" );
 }
 
 foreach ( $tables as $table ) {
@@ -99,6 +101,7 @@ foreach ( $concerts as list( $venue, $name, $day, $open, $registrations ) ) {
 				'seats'      => $registration[1],
 				'status'     => $registration[2],
 				'queue_pos'  => $index + 1,
+				'cancel_token' => bin2hex( random_bytes( 16 ) ),
 			)
 		);
 		++$count;

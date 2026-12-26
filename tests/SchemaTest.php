@@ -45,6 +45,22 @@ class SchemaTest extends WP_UnitTestCase {
 		$this->assertSame( Schema::VERSION, (int) get_option( Schema::VERSION_OPTION ) );
 	}
 
+	public function test_upgrade_adds_a_missing_column_and_retries_after_failure() {
+		global $wpdb;
+		$wpdb->query( $wpdb->prepare( 'ALTER TABLE %i DROP COLUMN cancel_token', Schema::registrations_table() ) );
+		update_option( Schema::VERSION_OPTION, 1 );
+
+		$break = static fn( $sql ) => 0 === strpos( $sql, 'ALTER TABLE' ) ? '' : $sql;
+		add_filter( 'query', $break );
+		Schema::maybe_upgrade();
+		remove_filter( 'query', $break );
+		$this->assertSame( 1, (int) get_option( Schema::VERSION_OPTION ), 'A failed upgrade is not recorded.' );
+
+		Schema::maybe_upgrade();
+		$this->assertSame( Schema::VERSION, (int) get_option( Schema::VERSION_OPTION ) );
+		$this->assertContains( 'cancel_token', $wpdb->get_col( $wpdb->prepare( 'SHOW COLUMNS FROM %i', Schema::registrations_table() ) ) );
+	}
+
 	public function test_queue_position_is_unique_within_a_concert() {
 		global $wpdb;
 

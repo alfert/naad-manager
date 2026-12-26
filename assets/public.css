@@ -1,0 +1,54 @@
+/* Layout only: colours and fonts come from the theme. */
+.naad-concerts {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.naad-concert {
+	display: grid;
+	gap: 0.25em;
+	justify-items: start;
+	margin: 0 0 2em;
+}
+
+.naad-concert-name {
+	font-size: 1.25em;
+}
+
+.naad-form {
+	max-width: 30em;
+}
+
+.naad-form label {
+	display: block;
+}
+
+.naad-form input[type="text"],
+.naad-form input[type="email"],
+.naad-form select {
+	box-sizing: border-box;
+	width: 100%;
+}
+
+.naad-note {
+	font-size: 0.875em;
+}
+
+.naad-message {
+	border-inline-start: 0.25em solid currentcolor;
+	padding: 0.5em 1em;
+}
+
+.naad-error {
+	font-weight: bold;
+}
+
+/* Trap for bots; display: none would give it away. */
+.naad-hidden {
+	height: 1px;
+	left: -9999px;
+	overflow: hidden;
+	position: absolute;
+	width: 1px;
+}

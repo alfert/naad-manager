@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project state
 
-NAAD Manager is a WordPress plugin for concert/venue management for a small amateur band. **The plugin is at the start of implementation**: it has planning docs, agent configs, local dev tooling, and the database tables (`src/Schema.php`, loaded by `naad-manager.php`). No user-facing features exist yet. When starting implementation, follow the resolved architecture below rather than re-deciding it.
+NAAD Manager is a WordPress plugin for concert/venue management for a small amateur band. **The plugin is at the start of implementation**: it has planning docs, agent configs, local dev tooling, the database tables (`src/Schema.php`), and the queue logic (`src/RegistrationService.php`). Visitor pages (`src/PublicPages.php`) and emails (`src/EmailNotifier.php`) work. There are no admin screens for venues, concerts and registrations yet. When starting implementation, follow the resolved architecture below rather than re-deciding it.
 
 ## Commands
 
@@ -12,6 +12,7 @@ NAAD Manager is a WordPress plugin for concert/venue management for a small amat
 - `npm run test:start`, then `npm test`: PHPUnit in a separate WordPress environment (port 8889, own database). Filter with `npm test -- -- --filter SmokeTest`.
 - `npm run wp -- <args>`: WP-CLI on the dev site. `npm run composer -- <args>`: Composer in the test environment.
 - `npm run setup`: after the first `npm start`, sets the dev site to German with Blocksy, Elementor and MailPoet (`dev/setup.sh`). Safe to repeat.
+- `npm run i18n`: updates the translation files after changing texts. Fill in empty `msgstr` entries in `languages/naad-manager-de_DE.po` and run it again; a test fails if any are missing.
 - `npm run seed`: demo venues, concerts and registrations for the dev site (`dev/seed.php`); refuses if data exists. `npm run seed -- reset` deletes all plugin data first.
 - `dev/` is for local development only and must not ship with the plugin.
 
@@ -35,6 +36,8 @@ NAAD Manager is a WordPress plugin for concert/venue management for a small amat
   - Cancel any registration (confirmed or overflow), then promote overflow head(s) in `queue_pos` order that fully fit into the free capacity. **Strict FIFO, head blocks**: if the head doesn't fit, stop — do not skip ahead to a smaller registration behind it. Freed seats may sit empty until a big-enough gap opens.
   - Capacity changes (venue edited, concert moved): promote if there is more room; if there is less, keep confirmed registrations and warn the admin. See "Capacity changes" in architecture.md.
   - Fire notifications on every promotion.
+  - All of this lives in `RegistrationService`; never change registrations or a concert's `venue_id` elsewhere. After saving a venue's capacity, call `venue_capacity_changed()`.
+- **Cancellation link**: personal `cancel_token` per registration; opening the link must not cancel, only a POST with a nonce does.
 - **Notifications** go through a notifier interface implemented with `wp_mail()`, never called directly from business logic, so they are unit-testable with a mock. No direct MailPoet dependency, and never add concert visitors to a MailPoet list.
 - **Public pages** are shortcodes, independent of theme and page builder (the site uses Elementor). Theming is a separate activity, see docs/theming.md.
 - **Languages**: English source strings, German (`de_DE`, informal "Du") translation shipped in `languages/`. Emails always use the site language.

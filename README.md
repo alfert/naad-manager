@@ -48,9 +48,11 @@ npm run composer -- install
 | `npm start` / `npm stop` | Start or stop the site and the Mailpit mail catcher |
 | `npm run setup` | Set the site to German with Blocksy, Elementor and MailPoet; safe to repeat |
 | `npm run seed` | Add demo venues, concerts and registrations; `npm run seed -- reset` deletes all existing ones first |
+| `npm run i18n` | Update the translation files after changing texts |
 | `npm run wp -- plugin list` | Run any WP-CLI command on the site |
 | `npm run test:start` / `npm run test:stop` | Start or stop the separate test environment |
 | `npm test` | Run PHPUnit in the test environment |
 
 - Site: <http://localhost:8888>, admin at `/wp-admin` (user `admin`, password `password`)
+- Concert list: <http://localhost:8888/konzerte/>
 - Caught emails: <http://localhost:8025>

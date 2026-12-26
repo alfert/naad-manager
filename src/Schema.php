@@ -15,7 +15,7 @@ defined( 'ABSPATH' ) || exit;
 final class Schema {
 
 	/** Increase whenever the table definitions change. */
-	public const VERSION = 1;
+	public const VERSION = 2;
 
 	public const VERSION_OPTION = 'naad_db_version';
 
@@ -46,20 +46,14 @@ final class Schema {
 	 * @return string[] Changes made, as reported by dbDelta().
 	 */
 	public static function install(): array {
-		global $wpdb;
-
 		require_once ABSPATH . 'wp-admin/includes/upgrade.php';
 
 		$changes = dbDelta( self::definitions() );
 
-		// Record the version only on success, so that a failed run is retried.
-		foreach ( array( self::venues_table(), self::concerts_table(), self::registrations_table() ) as $table ) {
-			if ( ! $wpdb->get_var( $wpdb->prepare( 'SHOW COLUMNS FROM %i', $table ) ) ) {
-				return $changes;
-			}
+		// Record the version only if nothing is left to do, so that a failed run is retried.
+		if ( ! dbDelta( self::definitions(), false ) ) {
+			update_option( self::VERSION_OPTION, self::VERSION );
 		}
-
-		update_option( self::VERSION_OPTION, self::VERSION );
 
 		return $changes;
 	}
@@ -113,9 +107,11 @@ final class Schema {
 				seats int(10) unsigned NOT NULL,
 				status enum('confirmed','overflow','cancelled') NOT NULL,
 				queue_pos int(10) unsigned NOT NULL,
+				cancel_token char(32) DEFAULT NULL,
 				created_at datetime NOT NULL,
 				PRIMARY KEY  (id),
 				UNIQUE KEY concert_queue (concert_id,queue_pos),
+				UNIQUE KEY cancel_token (cancel_token),
 				KEY concert_status (concert_id,status)
 			) {$options};",
 		);

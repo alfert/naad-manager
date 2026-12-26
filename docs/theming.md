@@ -71,6 +71,9 @@ Proposed order, to be refined:
 - [ ] Make a full backup of files and database, and know how to restore it
 - [ ] Update WordPress, Elementor and MailPoet
 - [ ] Install NAAD Manager
+- [ ] Check that the host passes on visitors' real internet addresses
+      (`REMOTE_ADDR`). If all visitors share one, the limit of 5 registrations in
+      10 minutes applies to everyone together.
 - [ ] Turn on MailPoet's setting to send all of the site's emails and send a test
 - [ ] Install Blocksy without activating it
 - [ ] Build the new front page as a draft

@@ -1,0 +1,44 @@
+<?php
+/**
+ * One visitor's registration for a concert.
+ *
+ * @package NaadManager
+ */
+
+namespace NaadManager;
+
+defined( 'ABSPATH' ) || exit;
+
+final class Registration {
+
+	public const CONFIRMED = 'confirmed';
+	public const OVERFLOW  = 'overflow';
+	public const CANCELLED = 'cancelled';
+
+	public int $id;
+	public int $concert_id;
+	public string $name;
+	/** Null for social media visitors, who have a contact instead. */
+	public ?string $email;
+	public ?string $contact;
+	public int $seats;
+	public string $status;
+	public int $queue_pos;
+	/** Secret for the personal cancellation link. */
+	public ?string $cancel_token;
+
+	public static function from_row( object $row ): self {
+		$registration               = new self();
+		$registration->id           = (int) $row->id;
+		$registration->concert_id   = (int) $row->concert_id;
+		$registration->name         = $row->name;
+		$registration->email        = $row->email;
+		$registration->contact      = $row->contact;
+		$registration->seats        = (int) $row->seats;
+		$registration->status       = $row->status;
+		$registration->queue_pos    = (int) $row->queue_pos;
+		$registration->cancel_token = $row->cancel_token;
+
+		return $registration;
+	}
+}
