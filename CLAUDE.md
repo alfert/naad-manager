@@ -6,10 +6,13 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 NAAD Manager is a WordPress plugin for concert/venue management for a small amateur band. **The plugin is at the start of implementation**: it has planning docs, agent configs, local dev tooling, the database tables (`src/Schema.php`), and the queue logic (`src/RegistrationService.php`). Visitor pages (`src/PublicPages.php`) and emails (`src/EmailNotifier.php`) work. Admin screens for concerts, registrations, visitor emails and venues are in `src/Admin/`. When starting implementation, follow the resolved architecture below rather than re-deciding it.
 
+Open topics are in `docs/roadmap.md`; the theme change is planned in `docs/theming.md`. When a roadmap topic is done, remove it there and document the result in `docs/architecture.md`.
+
 ## Commands
 
 - `npm start` / `npm stop`: dev site on http://localhost:8888 plus Mailpit (caught mail) on http://localhost:8025.
 - `npm run test:start`, then `npm test`: PHPUnit in a separate WordPress environment (port 8889, own database). Filter with `npm test -- -- --filter SmokeTest`.
+- GitHub Actions runs the same tests on pushes to `main` and on pull requests (`.github/workflows/tests.yml`).
 - `npm run wp -- <args>`: WP-CLI on the dev site. `npm run composer -- <args>`: Composer in the test environment.
 - `npm run setup`: after the first `npm start`, sets the dev site to German with Blocksy, Elementor and MailPoet (`dev/setup.sh`). Safe to repeat.
 - `npm run i18n`: updates the translation files after changing texts. Fill in empty `msgstr` entries in `languages/naad-manager-de_DE.po` and run it again; a test fails if any are missing.

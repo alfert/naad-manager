@@ -22,15 +22,19 @@ of an event manager for a small amateur band. Main functional features are
 
 ## Development
 
-This plugin is built agentically with opencode. See
+This plugin is built agentically with Claude Code. See
 [docs/agentic-dev.md](docs/agentic-dev.md) for the agentic approach and
 [docs/architecture.md](docs/architecture.md) for the plugin architecture.
 The planned theme change for the website is described in
 [docs/theming.md](docs/theming.md).
 
+Open topics are collected in [docs/roadmap.md](docs/roadmap.md).
+
 ### Local environment
 
 Requires Docker and Node 22.13 or newer. PHP and Composer run inside the containers.
+
+The tests also run on GitHub for every push to `main` and every pull request.
 
 First-time setup:
 

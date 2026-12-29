@@ -1,5 +1,7 @@
 # Theming
 
+Open topics for the plugin itself are in [roadmap.md](roadmap.md).
+
 Plan for renewing the look of <https://naadproject.de>. This starts after the
 plugin is ready. The plugin does not depend on it: it works with the current
 theme as well (see "Public pages" in [architecture.md](architecture.md)).
