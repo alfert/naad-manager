@@ -1,0 +1,63 @@
+/* List of registrations, on screen and on paper. */
+.naad-print-only {
+	display: none;
+}
+
+@media print {
+	#adminmenumain,
+	#wpadminbar,
+	#wpfooter,
+	#screen-meta,
+	#screen-meta-links,
+	.notice,
+	.page-title-action,
+	.naad-no-print {
+		display: none !important;
+	}
+
+	html.wp-toolbar {
+		padding-top: 0;
+	}
+
+	/* Otherwise the height of the admin menu adds an empty page. */
+	html,
+	body,
+	#wpwrap,
+	#wpcontent,
+	#wpbody,
+	#wpbody-content {
+		height: auto !important;
+		min-height: 0 !important;
+	}
+
+	#wpcontent,
+	#wpbody-content {
+		float: none;
+		margin: 0 !important;
+		padding: 0 !important;
+	}
+
+	p.naad-print-only {
+		display: block;
+	}
+
+	th.naad-print-only,
+	td.naad-print-only {
+		display: table-cell;
+	}
+
+	.naad-box {
+		border: 1px solid #000;
+		display: inline-block;
+		height: 1em;
+		width: 1em;
+	}
+
+	.naad-group h2 {
+		break-after: avoid;
+	}
+
+	.naad-group tr {
+		break-inside: avoid;
+	}
+}

@@ -289,6 +289,29 @@ class AdminScreensTest extends QueueTestCase {
 		$this->assertStringContainsString( 'still on the waiting list', $to_w );
 	}
 
+	public function test_list_shows_groups_and_registration_time_in_local_time() {
+		global $wpdb;
+		update_option( 'timezone_string', 'Europe/Berlin' );
+		update_option( 'date_format', 'Y-m-d' );
+		update_option( 'time_format', 'H:i' );
+		$concert = $this->concert( $this->venue( 5 ) );
+		$gone    = $this->register( $concert, 'Gone', 1 );
+		$this->register( $concert, 'Confirmed1', 4 );
+		$this->register( $concert, 'Waiting1', 3 );
+		$this->service->cancel( $gone->id );
+		$wpdb->update( Schema::registrations_table(), array( 'created_at' => '2026-07-01 22:30:00' ), array( 'name' => 'Waiting1' ) );
+		$_GET = array( 'view' => 'registrations', 'id' => (string) $concert );
+
+		$html = $this->render( $this->concerts );
+		foreach ( array( 'timezone_string' => '', 'date_format' => 'F j, Y', 'time_format' => 'g:i a' ) as $option => $value ) {
+			update_option( $option, $value );
+		}
+
+		$this->assertMatchesRegularExpression( '/Confirmed: 4 seats.*Confirmed1.*Waiting list: 3 seats.*Waiting1.*Cancelled: 1 seat<.*Gone/s', $html );
+		$this->assertStringContainsString( '2026-07-02, 00:30', $html );
+		$this->assertMatchesRegularExpression( '/naad-group naad-no-print"><h2>Cancelled/', $html, 'Cancelled registrations are not printed.' );
+	}
+
 	public function test_venue_that_is_gone_is_reported() {
 		foreach ( array( 'save_venue', 'delete_venue' ) as $action ) {
 			$this->assertNull( $this->submit( $this->venues, $action, 99, array( 'naad_name' => 'V', 'naad_capacity' => '5' ) ) );

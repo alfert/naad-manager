@@ -191,6 +191,10 @@ the lock.
   sending again after a failure or a double click reaches only those still
   missing. The admin can send a test to themselves first. Visitors
   without an email address are listed for the admin to contact.
+- The registrations of a concert are listed as confirmed, waiting and cancelled,
+  with the time of registration. The same page is printed as a list for the
+  door: `assets/admin.css` leaves out the menu, forms and cancelled
+  registrations, and adds a box to tick.
 - Overbooked concerts and blocked waiting lists are shown as warnings on every
   screen until they are resolved.
 

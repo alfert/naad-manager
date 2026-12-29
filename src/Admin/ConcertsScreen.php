@@ -38,6 +38,14 @@ final class ConcertsScreen extends Screen {
 		$title = __( 'Concerts', 'naad-manager' );
 		$hook  = add_menu_page( $title, $title, self::CAPABILITY, self::PAGE, array( $this, 'render' ), 'dashicons-tickets-alt', 26 );
 		add_action( "load-{$hook}", array( $this, 'handle_request' ) );
+		add_action(
+			'admin_enqueue_scripts',
+			static function ( string $current ) use ( $hook ) {
+				if ( $current === $hook ) {
+					wp_enqueue_style( 'naad-manager-admin', plugins_url( 'assets/admin.css', NAAD_MANAGER_FILE ), array(), NAAD_MANAGER_VERSION );
+				}
+			}
+		);
 	}
 
 	protected static function url( array $query = array() ): string {
@@ -391,27 +399,23 @@ final class ConcertsScreen extends Screen {
 		echo '<p>' . esc_html( Concerts::date( $concert ) . ', ' . $concert->venue_name ) . '<br>'
 			. esc_html__( 'Seats taken', 'naad-manager' ) . ': ' . esc_html( $this->seats_taken( $concert ) ) . '</p>';
 
-		$registrations = $this->service->for_concert( $id );
-		if ( $registrations ) {
-			$status = array(
-				Registration::CONFIRMED => __( 'confirmed', 'naad-manager' ),
-				Registration::OVERFLOW  => __( 'waiting', 'naad-manager' ),
-				Registration::CANCELLED => __( 'cancelled', 'naad-manager' ),
-			);
-			$this->table_start( array( __( 'No.', 'naad-manager' ), __( 'Name', 'naad-manager' ), __( 'Contact', 'naad-manager' ), __( 'Seats', 'naad-manager' ), __( 'Status', 'naad-manager' ), __( 'Actions', 'naad-manager' ) ) );
-			foreach ( $registrations as $registration ) {
-				$cancel = Registration::CANCELLED === $registration->status ? array()
-					: array( __( 'Cancel registration', 'naad-manager' ) => self::url( array( 'view' => 'cancel', 'id' => $id, 'registration' => $registration->id ) ) );
-				echo '<tr><td>' . (int) $registration->queue_pos . '</td><td><strong>' . esc_html( $registration->name ) . '</strong></td>'
-					. '<td>' . esc_html( implode( ', ', array_filter( array( $registration->email, $registration->contact ) ) ) ) . '</td>'
-					. '<td>' . (int) $registration->seats . '</td><td>' . esc_html( $status[ $registration->status ] ) . '</td>'
-					. '<td>' . $this->links( $cancel ) . '</td></tr>'; // phpcs:ignore WordPress.Security.EscapeOutput -- escaped in links().
-			}
-			echo '</tbody></table>';
-		} else {
-			echo '<p>' . esc_html__( 'There are no registrations yet.', 'naad-manager' ) . '</p>';
+		echo '<p class="hide-if-no-js naad-no-print"><button type="button" class="button" onclick="window.print()">' . esc_html__( 'Print list', 'naad-manager' ) . '</button></p>';
+		/* translators: %s: date and time */
+		echo '<p class="naad-print-only">' . esc_html( sprintf( __( 'As of %s', 'naad-manager' ), $this->date_time( time() ) ) ) . '</p>';
+
+		$groups = array(
+			Registration::CONFIRMED => array( __( 'Confirmed', 'naad-manager' ), array() ),
+			Registration::OVERFLOW  => array( __( 'Waiting list', 'naad-manager' ), array() ),
+			Registration::CANCELLED => array( __( 'Cancelled', 'naad-manager' ), array() ),
+		);
+		foreach ( $this->service->for_concert( $id ) as $registration ) {
+			$groups[ $registration->status ][1][] = $registration;
+		}
+		foreach ( $groups as $status => list( $title, $registrations ) ) {
+			$this->render_group( $id, $status, $title, $registrations );
 		}
 
+		echo '<div class="naad-no-print">';
 		$values = $this->input ?? (object) array( 'name' => '', 'email' => '', 'contact' => '', 'seats' => 1 );
 		echo '<h2>' . esc_html__( 'Add registration', 'naad-manager' ) . '</h2>';
 		$this->form_start( 'add_registration', $id );
@@ -422,7 +426,57 @@ final class ConcertsScreen extends Screen {
 		$this->input_row( 'naad_seats', __( 'Seats', 'naad-manager' ), (string) $values->seats, array( 'type' => 'number', 'min' => 1, 'max' => (int) $concert->capacity, 'required' => true, 'class' => 'small-text' ) );
 		echo '</table>';
 		submit_button( __( 'Add registration', 'naad-manager' ) );
-		echo '</form>';
+		echo '</form></div>';
+	}
+
+	/**
+	 * The registrations with one status. Printing leaves out cancelled ones and
+	 * the actions, and adds a box to tick when a visitor arrives.
+	 *
+	 * @param Registration[] $registrations In queue order.
+	 */
+	private function render_group( int $concert_id, string $status, string $title, array $registrations ): void {
+		$is_cancelled = Registration::CANCELLED === $status;
+		if ( $is_cancelled && ! $registrations ) {
+			return;
+		}
+
+		$seats = array_sum( array_map( static fn( Registration $r ): int => $r->seats, $registrations ) );
+		echo '<div class="naad-group' . ( $is_cancelled ? ' naad-no-print' : '' ) . '"><h2>'
+			/* translators: 1: heading, 2: number of seats */
+			. esc_html( sprintf( _n( '%1$s: %2$d seat', '%1$s: %2$d seats', $seats, 'naad-manager' ), $title, $seats ) ) . '</h2>';
+
+		if ( ! $registrations ) {
+			echo '<p>' . esc_html__( 'None.', 'naad-manager' ) . '</p></div>';
+			return;
+		}
+
+		echo '<table class="wp-list-table widefat striped"><thead><tr>'
+			. '<th scope="col" class="naad-print-only">' . esc_html__( 'Here', 'naad-manager' ) . '</th>'
+			. '<th scope="col">' . esc_html__( 'No.', 'naad-manager' ) . '</th>'
+			. '<th scope="col">' . esc_html__( 'Name', 'naad-manager' ) . '</th>'
+			. '<th scope="col">' . esc_html__( 'Seats', 'naad-manager' ) . '</th>'
+			. '<th scope="col">' . esc_html__( 'Contact', 'naad-manager' ) . '</th>'
+			. '<th scope="col">' . esc_html__( 'Registered on', 'naad-manager' ) . '</th>'
+			. ( $is_cancelled ? '' : '<th scope="col" class="naad-no-print">' . esc_html__( 'Actions', 'naad-manager' ) . '</th>' )
+			. '</tr></thead><tbody>';
+		foreach ( $registrations as $registration ) {
+			$cancel = array( __( 'Cancel registration', 'naad-manager' ) => self::url( array( 'view' => 'cancel', 'id' => $concert_id, 'registration' => $registration->id ) ) );
+			echo '<tr><td class="naad-print-only"><span class="naad-box"></span></td>'
+				. '<td>' . (int) $registration->queue_pos . '</td>'
+				. '<td><strong>' . esc_html( $registration->name ) . '</strong></td>'
+				. '<td>' . (int) $registration->seats . '</td>'
+				. '<td>' . esc_html( implode( ', ', array_filter( array( $registration->email, $registration->contact ) ) ) ) . '</td>'
+				. '<td>' . esc_html( $this->date_time( (int) strtotime( $registration->created_at . ' UTC' ) ) ) . '</td>'
+				. ( $is_cancelled ? '' : '<td class="naad-no-print">' . $this->links( $cancel ) . '</td>' ) // phpcs:ignore WordPress.Security.EscapeOutput -- escaped in links().
+				. '</tr>';
+		}
+		echo '</tbody></table></div>';
+	}
+
+	/** Date and time in the site's format, timezone and the user's language. */
+	private function date_time( int $timestamp ): string {
+		return wp_date( get_option( 'date_format' ) . ', ' . get_option( 'time_format' ), $timestamp );
 	}
 
 	private function render_email( object $concert ): void {

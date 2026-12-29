@@ -9,10 +9,6 @@ including the steps on the live site.
 
 ## Before going live
 
-- [ ] **Privacy (DSGVO):** connect the plugin to WordPress's tools for exporting
-      and deleting a person's data, and delete registrations automatically some
-      time after the concert. The concert itself stays in the list of past
-      concerts. *To decide: the period; 3 months is the suggestion.*
 - [ ] **Installable ZIP:** a command that builds a file to upload in WordPress,
       without tests and development files.
 - [ ] **Elementor:** try all three shortcodes on a real Elementor page.
@@ -22,6 +18,10 @@ including the steps on the live site.
 
 ## Ideas for later
 
+- [ ] **Privacy (DSGVO):** connect the plugin to WordPress's tools for exporting
+      and deleting a person's data, and delete registrations automatically some
+      time after the concert. The concert itself stays in the list of past
+      concerts. *To decide: the period; 3 months is the suggestion.*
 - [ ] **Date range for visitors:** let visitors filter the concert list. So far
       only the shortcode's `from` and `to` options can do this.
 - [ ] **Cancel a whole concert:** one step that tells everyone and closes the

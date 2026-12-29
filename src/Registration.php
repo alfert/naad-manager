@@ -26,6 +26,8 @@ final class Registration {
 	public int $queue_pos;
 	/** Secret for the personal cancellation link. */
 	public ?string $cancel_token;
+	/** When the visitor registered, in UTC as Y-m-d H:i:s. */
+	public string $created_at;
 
 	public static function from_row( object $row ): self {
 		$registration               = new self();
@@ -38,6 +40,7 @@ final class Registration {
 		$registration->status       = $row->status;
 		$registration->queue_pos    = (int) $row->queue_pos;
 		$registration->cancel_token = $row->cancel_token;
+		$registration->created_at   = $row->created_at;
 
 		return $registration;
 	}
