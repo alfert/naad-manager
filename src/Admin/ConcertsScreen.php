@@ -411,6 +411,11 @@ final class ConcertsScreen extends Screen {
 		foreach ( $this->service->for_concert( $id ) as $registration ) {
 			$groups[ $registration->status ][1][] = $registration;
 		}
+		// By name, to find people quickly at the door. The waiting list stays in queue order.
+		usort(
+			$groups[ Registration::CONFIRMED ][1],
+			static fn( Registration $a, Registration $b ): int => strnatcasecmp( remove_accents( $a->name ), remove_accents( $b->name ) ) ?: $a->queue_pos <=> $b->queue_pos
+		);
 		foreach ( $groups as $status => list( $title, $registrations ) ) {
 			$this->render_group( $id, $status, $title, $registrations );
 		}
@@ -433,7 +438,7 @@ final class ConcertsScreen extends Screen {
 	 * The registrations with one status. Printing leaves out cancelled ones and
 	 * the actions, and adds a box to tick when a visitor arrives.
 	 *
-	 * @param Registration[] $registrations In queue order.
+	 * @param Registration[] $registrations In the order to show.
 	 */
 	private function render_group( int $concert_id, string $status, string $title, array $registrations ): void {
 		$is_cancelled = Registration::CANCELLED === $status;

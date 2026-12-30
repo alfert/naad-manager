@@ -312,6 +312,18 @@ class AdminScreensTest extends QueueTestCase {
 		$this->assertMatchesRegularExpression( '/naad-group naad-no-print"><h2>Cancelled/', $html, 'Cancelled registrations are not printed.' );
 	}
 
+	public function test_confirmed_are_sorted_by_name_and_waiting_by_queue() {
+		$concert = $this->concert( $this->venue( 4 ) );
+		foreach ( array( 'Zoe', 'émile', 'Anna', 'Frida', 'Walter', 'Berta' ) as $i => $name ) {
+			$this->service->register( $concert, $name, "v{$i}@example.test", null, 1 );
+		}
+		$_GET = array( 'view' => 'registrations', 'id' => (string) $concert );
+
+		preg_match_all( '~<td><strong>([^<]+)~', $this->render( $this->concerts ), $names );
+
+		$this->assertSame( array( 'Anna', 'émile', 'Frida', 'Zoe', 'Walter', 'Berta' ), $names[1] );
+	}
+
 	public function test_venue_that_is_gone_is_reported() {
 		foreach ( array( 'save_venue', 'delete_venue' ) as $action ) {
 			$this->assertNull( $this->submit( $this->venues, $action, 99, array( 'naad_name' => 'V', 'naad_capacity' => '5' ) ) );
