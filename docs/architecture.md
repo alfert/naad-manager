@@ -30,7 +30,8 @@ tables. Increase `Schema::VERSION` with every change to the definitions.
 
 ### naad_concerts
 `id` PK, `venue_id` (indexed), `name`, `event_date` (indexed, for date-range
-list), `registration_open` (bool), `created_at`.
+list), `registration_open` (bool), `guest_list_token` (secret for the organizer's
+link, unique, NULL when switched off), `created_at`.
 
 ### naad_registrations
 `id` PK, `concert_id`, `name`, `email` (NULL for social-media
@@ -146,7 +147,24 @@ the lock.
 - Opening the link only shows the registration and a button. The cancellation
   itself is a POST request with a nonce, because mail scanners and link previews
   open links automatically.
-- The token is a secret: never log it or show it on other pages.
+- The token is a secret: the plugin never logs it or shows it on other pages.
+  The web server's access log does contain it, like every address; the plugin
+  cannot prevent that. The same applies to the organizer's guest list.
+
+## Guest list for organizers
+
+- `src/GuestList.php`: a read-only page with confirmed visitors and the waiting
+  list, opened with a secret link per concert. Names and seats only, no contact
+  details, because the organizer is a third party.
+- The admin creates, replaces and switches off the link on the registrations
+  page. It expires 7 days after the concert (`GuestList::DAYS`).
+- Expiry is final: `update_concert()` deletes an expired link, so that a new date
+  does not bring it back. A link that still works survives a new date.
+- While the link is on, the registration form tells visitors that the organizer
+  sees their name and seats.
+- The page is complete in itself instead of a shortcode, so that no theme,
+  tracking or other plugin's script sees the secret address. It gets the same
+  headers against caching, indexing and referrers as cancellation links.
 
 ## Public pages
 

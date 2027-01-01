@@ -18,23 +18,9 @@ including the steps on the live site.
 
 ## Planned features
 
-In the suggested order: the guest list introduces the secret link per concert
-that checking tickets also needs.
+In the suggested order.
 
-### 1. Guest list for event organizers
-
-A read-only page with confirmed visitors and the waiting list, opened with a
-secret link, without a WordPress account.
-
-- One random link per concert. The admin can create, replace and switch it off.
-  It stops working some time after the concert.
-- Same protection as cancellation links: not cached, not indexed, never logged.
-- Shows names and numbers of seats only, no contact details (decided), because the
-  organizer is a third party.
-  The registration form has to tell visitors that the organizer sees them.
-- Can be printed like the admin's list.
-
-### 2. Email design per concert
+### 1. Email design per concert
 
 - HTML emails with one fixed layout that works in common mail programs, plus a
   plain text version.
@@ -48,7 +34,7 @@ secret link, without a WordPress account.
   removed by accident.
 - Preview and test email before use.
 
-### 3. Tickets with QR code (optional per concert)
+### 2. Tickets with QR code (optional per concert)
 
 Free tickets that make checking at the door easier.
 

@@ -52,11 +52,11 @@ final class PublicPages {
 	}
 
 	/**
-	 * The address of a cancellation link contains a secret: keep it out of
-	 * caches, search engines and other sites.
+	 * The addresses of cancellation links and guest lists contain a secret: keep
+	 * them out of caches, search engines and other sites.
 	 */
 	public function protect_token( array $headers ): array {
-		if ( isset( $_GET[ self::TOKEN ] ) ) {
+		if ( isset( $_GET[ self::TOKEN ] ) || isset( $_GET[ GuestList::TOKEN ] ) ) {
 			$headers = array_merge( $headers, wp_get_nocache_headers(), array( 'Referrer-Policy' => 'no-referrer', 'X-Robots-Tag' => 'noindex' ) );
 		}
 
@@ -290,7 +290,9 @@ final class PublicPages {
 			. '<input type="hidden" name="' . esc_attr( self::ACTION ) . '" value="register">'
 			. '<input type="hidden" name="' . esc_attr( self::CONCERT ) . '" value="' . (int) $concert->id . '">'
 			. wp_nonce_field( 'naad_register_' . (int) $concert->id, self::NONCE, false, false )
-			. '<p class="naad-note">' . esc_html__( 'We use your details only for this concert.', 'naad-manager' ) . ' ' . get_the_privacy_policy_link() . '</p>'
+			. '<p class="naad-note">' . esc_html__( 'We use your details only for this concert.', 'naad-manager' ) . ' '
+			. ( GuestList::url( $concert ) ? esc_html__( 'The organizer of the event sees your name and the number of seats.', 'naad-manager' ) . ' ' : '' )
+			 . get_the_privacy_policy_link() . '</p>'
 			. '<p><button type="submit">' . ( Concerts::is_full( $concert ) ? esc_html__( 'Join the waiting list', 'naad-manager' ) : esc_html__( 'Register', 'naad-manager' ) ) . '</button></p>'
 			. '</form>';
 	}

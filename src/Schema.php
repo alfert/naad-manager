@@ -15,7 +15,7 @@ defined( 'ABSPATH' ) || exit;
 final class Schema {
 
 	/** Increase whenever the table definitions change. */
-	public const VERSION = 2;
+	public const VERSION = 3;
 
 	public const VERSION_OPTION = 'naad_db_version';
 
@@ -93,8 +93,10 @@ final class Schema {
 				name varchar(191) NOT NULL,
 				event_date datetime NOT NULL,
 				registration_open tinyint(1) NOT NULL DEFAULT 0,
+				guest_list_token char(32) DEFAULT NULL,
 				created_at datetime NOT NULL,
 				PRIMARY KEY  (id),
+				UNIQUE KEY guest_list_token (guest_list_token),
 				KEY venue_id (venue_id),
 				KEY event_date (event_date)
 			) {$options};",

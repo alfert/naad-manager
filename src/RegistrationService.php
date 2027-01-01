@@ -212,6 +212,9 @@ final class RegistrationService {
 				$this->capacity( $venue_id, true );
 
 				$row = array( 'name' => $name, 'venue_id' => $venue_id, 'event_date' => $event_date, 'registration_open' => (int) $open );
+				if ( GuestList::is_expired( $concert ) ) {
+					$row['guest_list_token'] = null; // A new date must not bring an expired link back.
+				}
 				$this->must_succeed( $wpdb->update( Schema::concerts_table(), $row, array( 'id' => $concert->id ) ) );
 
 				return $this->promote( (object) array_merge( (array) $concert, $row ) );

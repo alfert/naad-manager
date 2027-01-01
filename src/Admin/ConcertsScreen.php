@@ -9,6 +9,7 @@ namespace NaadManager\Admin;
 
 use NaadManager\Concerts;
 use NaadManager\EmailNotifier;
+use NaadManager\GuestList;
 use NaadManager\Input;
 use NaadManager\Registration;
 use NaadManager\RegistrationException;
@@ -86,6 +87,8 @@ final class ConcertsScreen extends Screen {
 			'add_registration'    => array( $this, 'add_registration' ),
 			'cancel_registration' => array( $this, 'cancel_registration' ),
 			'email_visitors'      => array( $this, 'email_visitors' ),
+			'create_guest_list'   => array( $this, 'create_guest_list' ),
+			'remove_guest_list'   => array( $this, 'remove_guest_list' ),
 		);
 	}
 
@@ -98,6 +101,8 @@ final class ConcertsScreen extends Screen {
 			'confirmed' => __( 'The registration is confirmed.', 'naad-manager' ),
 			'overflow'  => __( 'There are not enough free seats, so the registration is on the waiting list.', 'naad-manager' ),
 			'cancelled' => __( 'The registration has been cancelled.', 'naad-manager' ),
+			'link_created' => __( 'The new link is ready. An earlier link no longer works.', 'naad-manager' ),
+			'link_removed' => __( 'The link has been switched off.', 'naad-manager' ),
 			/* translators: %d: number of emails */
 			'sent'      => sprintf( _n( '%d email has been sent.', '%d emails have been sent.', $sent, 'naad-manager' ), $sent ),
 		);
@@ -270,6 +275,25 @@ final class ConcertsScreen extends Screen {
 		return $failed;
 	}
 
+	protected function create_guest_list( int $concert_id ): void {
+		$this->change_guest_list( array( GuestList::class, 'create_link' ), 'link_created', $concert_id );
+	}
+
+	protected function remove_guest_list( int $concert_id ): void {
+		$this->change_guest_list( array( GuestList::class, 'remove_link' ), 'link_removed', $concert_id );
+	}
+
+	private function change_guest_list( callable $change, string $notice, int $concert_id ): void {
+		try {
+			$change( $concert_id );
+		} catch ( \RuntimeException $error ) {
+			$this->error = __( 'Something went wrong. Please try again.', 'naad-manager' );
+			return;
+		}
+
+		$this->done( $notice, array( 'view' => 'registrations', 'id' => $concert_id ) );
+	}
+
 	private function new_mailing(): string {
 		return wp_generate_password( 20, false );
 	}
@@ -434,16 +458,14 @@ final class ConcertsScreen extends Screen {
 		foreach ( $this->service->for_concert( $id ) as $registration ) {
 			$groups[ $registration->status ][1][] = $registration;
 		}
-		// By name, to find people quickly at the door. The waiting list stays in queue order.
-		usort(
-			$groups[ Registration::CONFIRMED ][1],
-			static fn( Registration $a, Registration $b ): int => strnatcasecmp( remove_accents( $a->name ), remove_accents( $b->name ) ) ?: $a->queue_pos <=> $b->queue_pos
-		);
+		$groups[ Registration::CONFIRMED ][1] = Registration::sort_by_name( $groups[ Registration::CONFIRMED ][1] );
 		foreach ( $groups as $status => list( $title, $registrations ) ) {
 			$this->render_group( $id, $status, $title, $registrations );
 		}
 
 		echo '<div class="naad-no-print">';
+		$this->render_guest_list_link( $concert );
+
 		$values = $this->input ?? (object) array( 'name' => '', 'email' => '', 'contact' => '', 'seats' => 1 );
 		echo '<h2>' . esc_html__( 'Add registration', 'naad-manager' ) . '</h2>';
 		$this->form_start( 'add_registration', $id );
@@ -455,6 +477,34 @@ final class ConcertsScreen extends Screen {
 		echo '</table>';
 		submit_button( __( 'Add registration', 'naad-manager' ) );
 		echo '</form></div>';
+	}
+
+	private function render_guest_list_link( object $concert ): void {
+		$id  = (int) $concert->id;
+		$url = GuestList::url( $concert );
+
+		echo '<h2>' . esc_html__( 'Guest list for the organizer', 'naad-manager' ) . '</h2>';
+		if ( GuestList::is_expired( $concert ) ) {
+			echo '<p>' . esc_html__( 'This concert is over, so there is no link any more.', 'naad-manager' ) . '</p>';
+			return;
+		}
+
+		if ( ! $url ) {
+			echo '<p>' . esc_html__( 'With a secret link, the organizer can see the confirmed visitors and the waiting list without logging in: names and seats, no contact details.', 'naad-manager' ) . '</p>';
+			$this->form_start( 'create_guest_list', $id );
+			echo '<p><button type="submit" class="button">' . esc_html__( 'Create link', 'naad-manager' ) . '</button> '
+				. esc_html__( 'From then on, the registration form tells visitors about it. Those who have registered before do not know yet.', 'naad-manager' ) . '</p></form>';
+			return;
+		}
+
+		echo '<p><input type="text" class="large-text code" readonly onfocus="this.select()" value="' . esc_attr( $url ) . '" aria-label="' . esc_attr__( 'Guest list for the organizer', 'naad-manager' ) . '"></p>'
+			/* translators: %s: date and time */
+			. '<p>' . esc_html( sprintf( __( 'Anyone with this link can see the names, so send it only to the organizer. It works until %s.', 'naad-manager' ), $this->date_time( GuestList::expires( $concert )->getTimestamp() ) ) )
+			. ' <a href="' . esc_url( $url ) . '" target="_blank" rel="noreferrer">' . esc_html__( 'Open', 'naad-manager' ) . '</a></p>';
+		$this->form_start( 'create_guest_list', $id );
+		echo '<p><button type="submit" class="button">' . esc_html__( 'Replace link', 'naad-manager' ) . '</button> ' . esc_html__( 'The old link stops working immediately.', 'naad-manager' ) . '</p></form>';
+		$this->form_start( 'remove_guest_list', $id );
+		echo '<p><button type="submit" class="button">' . esc_html__( 'Switch off link', 'naad-manager' ) . '</button></p></form>';
 	}
 
 	/**

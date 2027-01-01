@@ -6,7 +6,7 @@ msgstr ""
 "Language-Team: \n"
 "Last-Translator: \n"
 "MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-30T08:51:24+00:00\n"
+"PO-Revision-Date: 2027-01-01T17:29:10+00:00\n"
 "POT-Creation-Date: 2026-12-26T17:23:55+00:00\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Project-Id-Version: NAAD Manager\n"
@@ -24,431 +24,492 @@ msgstr "NAAD Manager"
 msgid "Concert and venue management for a small amateur band."
 msgstr "Konzert- und Veranstaltungsort-Verwaltung für eine kleine Amateurband."
 
-#: src/Admin/ConcertsScreen.php:38
-#: src/Admin/ConcertsScreen.php:348
+#: src/Admin/ConcertsScreen.php:39
+#: src/Admin/ConcertsScreen.php:372
 #: src/Admin/VenuesScreen.php:138
 msgid "Concerts"
 msgstr "Konzerte"
 
-#: src/Admin/ConcertsScreen.php:55
-#: src/Admin/ConcertsScreen.php:351
+#: src/Admin/ConcertsScreen.php:56
+#: src/Admin/ConcertsScreen.php:375
 msgid "Upcoming concerts"
 msgstr "Kommende Konzerte"
 
-#: src/Admin/ConcertsScreen.php:56
+#: src/Admin/ConcertsScreen.php:57
 msgid "Only the next three concerts"
 msgstr "Nur die nächsten drei Konzerte"
 
-#: src/Admin/ConcertsScreen.php:57
-#: src/Admin/ConcertsScreen.php:353
+#: src/Admin/ConcertsScreen.php:58
+#: src/Admin/ConcertsScreen.php:377
 msgid "Past concerts"
 msgstr "Vergangene Konzerte"
 
-#: src/Admin/ConcertsScreen.php:58
+#: src/Admin/ConcertsScreen.php:59
 msgid "All concerts in a period"
 msgstr "Alle Konzerte in einem Zeitraum"
 
-#: src/Admin/ConcertsScreen.php:59
+#: src/Admin/ConcertsScreen.php:60
 msgid "Registration for the concert chosen in the list"
 msgstr "Anmeldung für das Konzert, das in der Liste angeklickt wurde"
 
-#: src/Admin/ConcertsScreen.php:60
+#: src/Admin/ConcertsScreen.php:61
 msgid "Registration for one concert; its number is in the list below"
 msgstr "Anmeldung für ein bestimmtes Konzert; seine Nummer steht unten in der Liste"
 
-#: src/Admin/ConcertsScreen.php:61
+#: src/Admin/ConcertsScreen.php:62
 msgid "Cancellation with the link from the email"
 msgstr "Abmeldung über den Link in der E-Mail"
 
-#: src/Admin/ConcertsScreen.php:64
+#: src/Admin/ConcertsScreen.php:65
 msgid "Put these shortcodes on your pages:"
 msgstr "Füge diese Shortcodes auf deinen Seiten ein:"
 
-#: src/Admin/ConcertsScreen.php:68
+#: src/Admin/ConcertsScreen.php:69
 msgid "Then choose the pages for registration and cancellation:"
 msgstr "Wähle danach die Seiten für An- und Abmeldung aus:"
 
-#: src/Admin/ConcertsScreen.php:69
+#: src/Admin/ConcertsScreen.php:70
 #: src/Admin/Screen.php:123
 msgid "Choose pages"
 msgstr "Seiten auswählen"
 
-#: src/Admin/ConcertsScreen.php:71
+#: src/Admin/ConcertsScreen.php:72
 msgid "Shortcodes"
 msgstr "Shortcodes"
 
-#: src/Admin/ConcertsScreen.php:96
+#: src/Admin/ConcertsScreen.php:99
 msgid "The concert has been saved."
 msgstr "Das Konzert wurde gespeichert."
 
-#: src/Admin/ConcertsScreen.php:97
+#: src/Admin/ConcertsScreen.php:100
 msgid "The concert and its registrations have been deleted."
 msgstr "Das Konzert und seine Anmeldungen wurden gelöscht."
 
-#: src/Admin/ConcertsScreen.php:98
+#: src/Admin/ConcertsScreen.php:101
 msgid "The registration is confirmed."
 msgstr "Die Anmeldung ist bestätigt."
 
-#: src/Admin/ConcertsScreen.php:99
+#: src/Admin/ConcertsScreen.php:102
 msgid "There are not enough free seats, so the registration is on the waiting list."
 msgstr "Es sind nicht genug Plätze frei, deshalb steht die Anmeldung auf der Warteliste."
 
-#: src/Admin/ConcertsScreen.php:100
+#: src/Admin/ConcertsScreen.php:103
 msgid "The registration has been cancelled."
 msgstr "Die Anmeldung wurde storniert."
 
+#: src/Admin/ConcertsScreen.php:104
+msgid "The new link is ready. An earlier link no longer works."
+msgstr "Der neue Link ist fertig. Ein früherer Link funktioniert nicht mehr."
+
+#: src/Admin/ConcertsScreen.php:105
+msgid "The link has been switched off."
+msgstr "Der Link wurde abgeschaltet."
+
 #. translators: %d: number of emails
-#: src/Admin/ConcertsScreen.php:102
+#: src/Admin/ConcertsScreen.php:107
 #, php-format
 msgid "%d email has been sent."
 msgid_plural "%d emails have been sent."
 msgstr[0] "%d E-Mail wurde verschickt."
 msgstr[1] "%d E-Mails wurden verschickt."
 
-#: src/Admin/ConcertsScreen.php:119
+#: src/Admin/ConcertsScreen.php:124
 msgid "Please enter a name, a venue and a date."
 msgstr "Bitte gib einen Namen, einen Veranstaltungsort und ein Datum an."
 
-#: src/Admin/ConcertsScreen.php:134
-#: src/Admin/ConcertsScreen.php:321
+#: src/Admin/ConcertsScreen.php:139
+#: src/Admin/ConcertsScreen.php:290
+#: src/Admin/ConcertsScreen.php:345
 #: src/Admin/VenuesScreen.php:78
 #: src/Admin/VenuesScreen.php:94
-#: src/PublicPages.php:344
+#: src/PublicPages.php:346
 msgid "Something went wrong. Please try again."
 msgstr "Etwas ist schiefgelaufen. Bitte versuche es noch einmal."
 
-#: src/Admin/ConcertsScreen.php:197
+#: src/Admin/ConcertsScreen.php:202
 msgid "Please enter a subject and a message."
 msgstr "Bitte gib einen Betreff und eine Nachricht ein."
 
-#: src/Admin/ConcertsScreen.php:203
+#: src/Admin/ConcertsScreen.php:208
 msgid "The email could not be sent."
 msgstr "Die E-Mail konnte nicht verschickt werden."
 
-#: src/Admin/ConcertsScreen.php:209
+#: src/Admin/ConcertsScreen.php:214
 #: src/PublicPages.php:87
 #: src/PublicPages.php:138
 msgid "The form has expired. Please send it again."
 msgstr "Das Formular ist abgelaufen. Bitte sende es noch einmal ab."
 
-#: src/Admin/ConcertsScreen.php:220
+#: src/Admin/ConcertsScreen.php:225
 msgid "There is nobody to send this email to."
 msgstr "Es gibt niemanden, der diese E-Mail bekommen könnte."
 
-#: src/Admin/ConcertsScreen.php:228
+#: src/Admin/ConcertsScreen.php:233
 msgid "This email is being sent right now. Please wait a moment before you try again. Nobody will get it twice."
 msgstr "Diese E-Mail wird gerade verschickt. Bitte warte einen Moment, bevor du es noch einmal versuchst. Niemand bekommt sie doppelt."
 
 #. translators: %s: names of visitors
-#: src/Admin/ConcertsScreen.php:237
+#: src/Admin/ConcertsScreen.php:242
 #, php-format
 msgid "The email could not be sent to: %s. Send it again to reach only them; the others will not get it twice."
 msgstr "Die E-Mail konnte nicht verschickt werden an: %s. Sende sie noch einmal, um nur diese zu erreichen; die anderen bekommen sie nicht doppelt."
 
-#: src/Admin/ConcertsScreen.php:311
+#: src/Admin/ConcertsScreen.php:335
 msgid "Please enter a name, the number of seats, and a valid email address or another contact."
 msgstr "Bitte gib einen Namen, die Anzahl der Plätze und eine gültige E-Mail-Adresse oder einen anderen Kontakt an."
 
-#: src/Admin/ConcertsScreen.php:313
+#: src/Admin/ConcertsScreen.php:337
 msgid "Someone with this email address is already registered for this concert."
 msgstr "Mit dieser E-Mail-Adresse ist schon jemand für dieses Konzert angemeldet."
 
-#: src/Admin/ConcertsScreen.php:315
-#: src/PublicPages.php:342
+#: src/Admin/ConcertsScreen.php:339
+#: src/PublicPages.php:344
 msgid "The venue does not have that many seats."
 msgstr "So viele Plätze hat der Veranstaltungsort nicht."
 
-#: src/Admin/ConcertsScreen.php:317
+#: src/Admin/ConcertsScreen.php:341
 msgid "Someone has registered in the meantime, so nothing has been deleted. Please check again."
 msgstr "Inzwischen hat sich jemand angemeldet, deshalb wurde nichts gelöscht. Bitte prüfe es noch einmal."
 
-#: src/Admin/ConcertsScreen.php:319
+#: src/Admin/ConcertsScreen.php:343
 msgid "This concert or registration does not exist."
 msgstr "Dieses Konzert oder diese Anmeldung gibt es nicht."
 
-#: src/Admin/ConcertsScreen.php:348
-#: src/Admin/ConcertsScreen.php:387
+#: src/Admin/ConcertsScreen.php:372
+#: src/Admin/ConcertsScreen.php:411
 msgid "Add concert"
 msgstr "Konzert hinzufügen"
 
-#: src/Admin/ConcertsScreen.php:360
-#: src/Admin/ConcertsScreen.php:478
+#: src/Admin/ConcertsScreen.php:384
+#: src/Admin/ConcertsScreen.php:528
+#: src/GuestList.php:126
 msgid "None."
 msgstr "Keine."
 
-#: src/Admin/ConcertsScreen.php:364
-#: src/Admin/ConcertsScreen.php:484
+#: src/Admin/ConcertsScreen.php:388
+#: src/Admin/ConcertsScreen.php:534
 msgid "No."
 msgstr "Nr."
 
-#: src/Admin/ConcertsScreen.php:364
-#: src/Admin/ConcertsScreen.php:403
-#: src/Admin/ConcertsScreen.php:451
-#: src/Admin/ConcertsScreen.php:485
+#: src/Admin/ConcertsScreen.php:388
+#: src/Admin/ConcertsScreen.php:427
+#: src/Admin/ConcertsScreen.php:473
+#: src/Admin/ConcertsScreen.php:535
 #: src/Admin/VenuesScreen.php:138
 #: src/Admin/VenuesScreen.php:157
+#: src/GuestList.php:130
 #: src/PublicPages.php:282
 msgid "Name"
 msgstr "Name"
 
-#: src/Admin/ConcertsScreen.php:364
-#: src/Admin/ConcertsScreen.php:404
+#: src/Admin/ConcertsScreen.php:388
+#: src/Admin/ConcertsScreen.php:428
 msgid "Date"
 msgstr "Datum"
 
-#: src/Admin/ConcertsScreen.php:364
-#: src/Admin/ConcertsScreen.php:405
+#: src/Admin/ConcertsScreen.php:388
+#: src/Admin/ConcertsScreen.php:429
 msgid "Venue"
 msgstr "Veranstaltungsort"
 
-#: src/Admin/ConcertsScreen.php:364
-#: src/Admin/ConcertsScreen.php:423
+#: src/Admin/ConcertsScreen.php:388
+#: src/Admin/ConcertsScreen.php:447
 msgid "Seats taken"
 msgstr "Belegte Plätze"
 
-#: src/Admin/ConcertsScreen.php:364
-#: src/Admin/ConcertsScreen.php:431
+#: src/Admin/ConcertsScreen.php:388
+#: src/Admin/ConcertsScreen.php:455
+#: src/GuestList.php:115
 msgid "Waiting list"
 msgstr "Warteliste"
 
-#: src/Admin/ConcertsScreen.php:364
-#: src/Admin/ConcertsScreen.php:408
+#: src/Admin/ConcertsScreen.php:388
+#: src/Admin/ConcertsScreen.php:432
 msgid "Registration"
 msgstr "Anmeldung"
 
-#: src/Admin/ConcertsScreen.php:364
-#: src/Admin/ConcertsScreen.php:489
+#: src/Admin/ConcertsScreen.php:388
+#: src/Admin/ConcertsScreen.php:539
 #: src/Admin/VenuesScreen.php:138
 msgid "Actions"
 msgstr "Aktionen"
 
-#: src/Admin/ConcertsScreen.php:368
-#: src/Admin/ConcertsScreen.php:421
+#: src/Admin/ConcertsScreen.php:392
+#: src/Admin/ConcertsScreen.php:445
 msgid "Registrations"
 msgstr "Anmeldungen"
 
-#: src/Admin/ConcertsScreen.php:369
+#: src/Admin/ConcertsScreen.php:393
 #: src/Admin/VenuesScreen.php:140
 msgid "Edit"
 msgstr "Bearbeiten"
 
-#: src/Admin/ConcertsScreen.php:370
-#: src/Admin/ConcertsScreen.php:594
+#: src/Admin/ConcertsScreen.php:394
+#: src/Admin/ConcertsScreen.php:644
 #: src/Admin/VenuesScreen.php:120
 #: src/Admin/VenuesScreen.php:142
 msgid "Delete"
 msgstr "Löschen"
 
-#: src/Admin/ConcertsScreen.php:374
+#: src/Admin/ConcertsScreen.php:398
 msgid "open"
 msgstr "offen"
 
-#: src/Admin/ConcertsScreen.php:374
+#: src/Admin/ConcertsScreen.php:398
 msgid "closed"
 msgstr "geschlossen"
 
 #. translators: 1: seats taken, 2: all seats
-#: src/Admin/ConcertsScreen.php:382
+#: src/Admin/ConcertsScreen.php:406
 #, php-format
 msgid "%1$d of %2$d"
 msgstr "%1$d von %2$d"
 
-#: src/Admin/ConcertsScreen.php:387
+#: src/Admin/ConcertsScreen.php:411
 msgid "Edit concert"
 msgstr "Konzert bearbeiten"
 
-#: src/Admin/ConcertsScreen.php:389
+#: src/Admin/ConcertsScreen.php:413
 msgid "Please add a venue first."
 msgstr "Bitte lege zuerst einen Veranstaltungsort an."
 
 #. translators: 1: venue name, 2: number of seats
-#: src/Admin/ConcertsScreen.php:397
+#: src/Admin/ConcertsScreen.php:421
 #, php-format
 msgid "%1$s (%2$d seats)"
 msgstr "%1$s (%2$d Plätze)"
 
-#: src/Admin/ConcertsScreen.php:409
+#: src/Admin/ConcertsScreen.php:433
 msgid "Visitors can register online"
 msgstr "Besucher können sich online anmelden"
 
-#: src/Admin/ConcertsScreen.php:413
+#: src/Admin/ConcertsScreen.php:437
 msgid "Visitors are not told automatically about a new date or venue. Please send them an email from the list of registrations."
 msgstr "Besucher erfahren nicht automatisch von einem neuen Termin oder Ort. Bitte schicke ihnen aus der Liste der Anmeldungen eine E-Mail."
 
-#: src/Admin/ConcertsScreen.php:415
+#: src/Admin/ConcertsScreen.php:439
 #: src/Admin/VenuesScreen.php:167
 msgid "Save"
 msgstr "Speichern"
 
-#: src/Admin/ConcertsScreen.php:421
-#: src/Admin/ConcertsScreen.php:512
+#: src/Admin/ConcertsScreen.php:445
+#: src/Admin/ConcertsScreen.php:562
 msgid "Email visitors"
 msgstr "E-Mail an Besucher"
 
-#: src/Admin/ConcertsScreen.php:425
+#: src/Admin/ConcertsScreen.php:449
+#: src/GuestList.php:113
 msgid "Print list"
 msgstr "Liste drucken"
 
 #. translators: %s: date and time
-#: src/Admin/ConcertsScreen.php:427
+#: src/Admin/ConcertsScreen.php:451
+#: src/GuestList.php:112
 #, php-format
 msgid "As of %s"
 msgstr "Stand: %s"
 
-#: src/Admin/ConcertsScreen.php:430
+#: src/Admin/ConcertsScreen.php:454
+#: src/GuestList.php:114
 msgid "Confirmed"
 msgstr "Bestätigt"
 
-#: src/Admin/ConcertsScreen.php:432
+#: src/Admin/ConcertsScreen.php:456
 msgid "Cancelled"
 msgstr "Storniert"
 
-#: src/Admin/ConcertsScreen.php:448
-#: src/Admin/ConcertsScreen.php:456
+#: src/Admin/ConcertsScreen.php:470
+#: src/Admin/ConcertsScreen.php:478
 msgid "Add registration"
 msgstr "Anmeldung hinzufügen"
 
-#: src/Admin/ConcertsScreen.php:452
+#: src/Admin/ConcertsScreen.php:474
 #: src/PublicPages.php:284
 msgid "Email"
 msgstr "E-Mail"
 
-#: src/Admin/ConcertsScreen.php:452
+#: src/Admin/ConcertsScreen.php:474
 msgid "The visitor gets all messages by email."
 msgstr "Alle Nachrichten gehen per E-Mail an den Besucher."
 
-#: src/Admin/ConcertsScreen.php:453
+#: src/Admin/ConcertsScreen.php:475
 msgid "Other contact"
 msgstr "Anderer Kontakt"
 
-#: src/Admin/ConcertsScreen.php:453
+#: src/Admin/ConcertsScreen.php:475
 msgid "For visitors without email, for example an Instagram name. You get their messages and pass them on."
 msgstr "Für Besucher ohne E-Mail, zum Beispiel ein Instagram-Name. Du bekommst ihre Nachrichten und gibst sie weiter."
 
-#: src/Admin/ConcertsScreen.php:454
-#: src/Admin/ConcertsScreen.php:486
+#: src/Admin/ConcertsScreen.php:476
+#: src/Admin/ConcertsScreen.php:536
 #: src/Admin/VenuesScreen.php:138
 #: src/Admin/VenuesScreen.php:161
+#: src/GuestList.php:130
 msgid "Seats"
 msgstr "Plätze"
 
-#: src/Admin/ConcertsScreen.php:475
+#: src/Admin/ConcertsScreen.php:486
+#: src/Admin/ConcertsScreen.php:500
+msgid "Guest list for the organizer"
+msgstr "Gästeliste für den Veranstalter"
+
+#: src/Admin/ConcertsScreen.php:488
+msgid "This concert is over, so there is no link any more."
+msgstr "Dieses Konzert ist vorbei, deshalb gibt es keinen Link mehr."
+
+#: src/Admin/ConcertsScreen.php:493
+msgid "With a secret link, the organizer can see the confirmed visitors and the waiting list without logging in: names and seats, no contact details."
+msgstr "Über einen geheimen Link sieht der Veranstalter die bestätigten Besucher und die Warteliste, ohne sich anzumelden: Namen und Plätze, keine Kontaktdaten."
+
+#: src/Admin/ConcertsScreen.php:495
+msgid "Create link"
+msgstr "Link erstellen"
+
+#: src/Admin/ConcertsScreen.php:496
+msgid "From then on, the registration form tells visitors about it. Those who have registered before do not know yet."
+msgstr "Ab dann weist das Anmeldeformular die Besucher darauf hin. Wer sich vorher angemeldet hat, weiß noch nichts davon."
+
+#: src/Admin/ConcertsScreen.php:502
+#, php-format
+msgid "Anyone with this link can see the names, so send it only to the organizer. It works until %s."
+msgstr "Wer diesen Link hat, kann die Namen sehen. Schick ihn deshalb nur an den Veranstalter. Er funktioniert bis %s."
+
+#: src/Admin/ConcertsScreen.php:503
+msgid "Open"
+msgstr "Öffnen"
+
+#: src/Admin/ConcertsScreen.php:505
+msgid "Replace link"
+msgstr "Link ersetzen"
+
+#: src/Admin/ConcertsScreen.php:505
+msgid "The old link stops working immediately."
+msgstr "Der alte Link funktioniert dann sofort nicht mehr."
+
+#: src/Admin/ConcertsScreen.php:507
+msgid "Switch off link"
+msgstr "Link abschalten"
+
+#. translators: 1: heading, 2: number of seats
+#: src/Admin/ConcertsScreen.php:525
+#: src/GuestList.php:124
 #, php-format
 msgid "%1$s: %2$d seat"
 msgid_plural "%1$s: %2$d seats"
 msgstr[0] "%1$s: %2$d Platz"
 msgstr[1] "%1$s: %2$d Plätze"
 
-#: src/Admin/ConcertsScreen.php:483
+#: src/Admin/ConcertsScreen.php:533
+#: src/GuestList.php:129
 msgid "Here"
 msgstr "Da"
 
-#: src/Admin/ConcertsScreen.php:487
+#: src/Admin/ConcertsScreen.php:537
 msgid "Contact"
 msgstr "Kontakt"
 
-#: src/Admin/ConcertsScreen.php:488
+#: src/Admin/ConcertsScreen.php:538
 msgid "Registered on"
 msgstr "Angemeldet am"
 
-#: src/Admin/ConcertsScreen.php:492
-#: src/Admin/ConcertsScreen.php:570
-#: src/Admin/ConcertsScreen.php:578
+#: src/Admin/ConcertsScreen.php:542
+#: src/Admin/ConcertsScreen.php:620
+#: src/Admin/ConcertsScreen.php:628
 #: src/PublicPages.php:270
 msgid "Cancel registration"
 msgstr "Anmeldung stornieren"
 
 #. translators: %s: email address
-#: src/Admin/ConcertsScreen.php:515
+#: src/Admin/ConcertsScreen.php:565
 #, php-format
 msgid "The test email has been sent to %s."
 msgstr "Die Test-E-Mail wurde an %s verschickt."
 
-#: src/Admin/ConcertsScreen.php:519
+#: src/Admin/ConcertsScreen.php:569
 msgid "Only me, as a test"
 msgstr "Nur ich, als Test"
 
 #. translators: %d: number of people
-#: src/Admin/ConcertsScreen.php:522
+#: src/Admin/ConcertsScreen.php:572
 #, php-format
 msgid "Confirmed visitors (%d)"
 msgstr "Bestätigte Besucher (%d)"
 
 #. translators: %d: number of people
-#: src/Admin/ConcertsScreen.php:524
+#: src/Admin/ConcertsScreen.php:574
 #, php-format
 msgid "Waiting list (%d)"
 msgstr "Warteliste (%d)"
 
 #. translators: %d: number of people
-#: src/Admin/ConcertsScreen.php:526
+#: src/Admin/ConcertsScreen.php:576
 #, php-format
 msgid "Everyone (%d)"
 msgstr "Alle (%d)"
 
-#: src/Admin/ConcertsScreen.php:536
+#: src/Admin/ConcertsScreen.php:586
 msgid "To"
 msgstr "An"
 
-#: src/Admin/ConcertsScreen.php:536
+#: src/Admin/ConcertsScreen.php:586
 msgid "Everyone gets a separate email and cannot see the other addresses."
 msgstr "Jeder bekommt eine eigene E-Mail und sieht die anderen Adressen nicht."
 
-#: src/Admin/ConcertsScreen.php:537
+#: src/Admin/ConcertsScreen.php:587
 msgid "Subject"
 msgstr "Betreff"
 
-#: src/Admin/ConcertsScreen.php:540
+#: src/Admin/ConcertsScreen.php:590
 msgid "Message"
 msgstr "Nachricht"
 
-#: src/Admin/ConcertsScreen.php:542
+#: src/Admin/ConcertsScreen.php:592
 msgid "The greeting, the concert details and the cancellation link are added automatically."
 msgstr "Die Anrede, die Konzertdaten und der Abmeldelink werden automatisch ergänzt."
 
-#: src/Admin/ConcertsScreen.php:545
+#: src/Admin/ConcertsScreen.php:595
 msgid "Send"
 msgstr "Senden"
 
-#: src/Admin/ConcertsScreen.php:550
+#: src/Admin/ConcertsScreen.php:600
 msgid "Visitors without email"
 msgstr "Besucher ohne E-Mail"
 
-#: src/Admin/ConcertsScreen.php:550
+#: src/Admin/ConcertsScreen.php:600
 msgid "Please tell them yourself:"
 msgstr "Bitte gib ihnen selbst Bescheid:"
 
 #. translators: 1: visitor's name, 2: number of seats
-#: src/Admin/ConcertsScreen.php:573
+#: src/Admin/ConcertsScreen.php:623
 #, php-format
 msgid "Cancel the registration of %1$s for %2$d seat?"
 msgid_plural "Cancel the registration of %1$s for %2$d seats?"
 msgstr[0] "Die Anmeldung von %1$s für %2$d Platz stornieren?"
 msgstr[1] "Die Anmeldung von %1$s für %2$d Plätze stornieren?"
 
-#: src/Admin/ConcertsScreen.php:575
+#: src/Admin/ConcertsScreen.php:625
 msgid "The visitor gets an email. Visitors on the waiting list move up if there are enough seats."
 msgstr "Der Besucher bekommt eine E-Mail. Besucher auf der Warteliste rücken nach, wenn genug Plätze frei sind."
 
-#: src/Admin/ConcertsScreen.php:576
+#: src/Admin/ConcertsScreen.php:626
 msgid "The visitor has no email address, so please tell them yourself. Visitors on the waiting list move up if there are enough seats."
 msgstr "Der Besucher hat keine E-Mail-Adresse, bitte gib selbst Bescheid. Besucher auf der Warteliste rücken nach, wenn genug Plätze frei sind."
 
 #. translators: %s: concert name
-#: src/Admin/ConcertsScreen.php:588
+#: src/Admin/ConcertsScreen.php:638
 #, php-format
 msgid "Delete \"%s\" and all its registrations? This cannot be undone."
 msgstr "„%s“ und alle Anmeldungen dazu löschen? Das lässt sich nicht rückgängig machen."
 
 #. translators: %d: number of registrations
-#: src/Admin/ConcertsScreen.php:591
+#: src/Admin/ConcertsScreen.php:641
 #, php-format
 msgid "There is %d active registration. The visitor is not told automatically, so please send an email first."
 msgid_plural "There are %d active registrations. The visitors are not told automatically, so please send an email first."
 msgstr[0] "Es gibt %d aktive Anmeldung. Der Besucher erfährt nicht automatisch davon, bitte schicke vorher eine E-Mail."
 msgstr[1] "Es gibt %d aktive Anmeldungen. Die Besucher erfahren nicht automatisch davon, bitte schicke vorher eine E-Mail."
 
-#: src/Admin/ConcertsScreen.php:594
+#: src/Admin/ConcertsScreen.php:644
 msgid "Delete concert"
 msgstr "Konzert löschen"
 
@@ -636,6 +697,18 @@ msgid_plural "%d seats"
 msgstr[0] "%d Platz"
 msgstr[1] "%d Plätze"
 
+#: src/GuestList.php:94
+msgid "Guest list"
+msgstr "Gästeliste"
+
+#: src/GuestList.php:101
+msgid "This link is not valid or has expired. Please ask the band for a new one."
+msgstr "Dieser Link ist nicht gültig oder abgelaufen. Bitte frag die Band nach einem neuen."
+
+#: src/GuestList.php:116
+msgid "These details are only for organizing this concert. Please do not pass them on."
+msgstr "Diese Angaben dienen nur der Organisation dieses Konzerts. Bitte gib sie nicht weiter."
+
 #: src/PageSettings.php:36
 msgid "Concert registration page"
 msgstr "Seite für die Konzertanmeldung"
@@ -714,33 +787,37 @@ msgid "We use your details only for this concert."
 msgstr "Wir verwenden deine Angaben nur für dieses Konzert."
 
 #: src/PublicPages.php:294
-#: src/PublicPages.php:310
+msgid "The organizer of the event sees your name and the number of seats."
+msgstr "Der Veranstalter sieht deinen Namen und die Anzahl der Plätze."
+
+#: src/PublicPages.php:296
+#: src/PublicPages.php:312
 msgid "Join the waiting list"
 msgstr "Auf die Warteliste"
 
-#: src/PublicPages.php:294
-#: src/PublicPages.php:310
+#: src/PublicPages.php:296
+#: src/PublicPages.php:312
 msgid "Register"
 msgstr "Anmelden"
 
-#: src/PublicPages.php:331
+#: src/PublicPages.php:333
 msgid "Please enter your name, a valid email address and the number of seats."
 msgstr "Bitte gib deinen Namen, eine gültige E-Mail-Adresse und die Anzahl der Plätze an."
 
-#: src/PublicPages.php:333
+#: src/PublicPages.php:335
 msgid "This concert does not exist."
 msgstr "Dieses Konzert gibt es nicht."
 
-#: src/PublicPages.php:335
+#: src/PublicPages.php:337
 msgid "Registration for this concert is closed."
 msgstr "Die Anmeldung für dieses Konzert ist geschlossen."
 
-#: src/PublicPages.php:337
+#: src/PublicPages.php:339
 msgid "You are already registered for this concert. You will receive an email with your cancellation link."
 msgstr "Du bist für dieses Konzert schon angemeldet. Du bekommst eine E-Mail mit deinem Abmeldelink."
 
 #. translators: %d: number of seats
-#: src/PublicPages.php:340
+#: src/PublicPages.php:342
 #, php-format
 msgid "You can book up to %d seats. Please contact us if you need more."
 msgstr "Du kannst bis zu %d Plätze buchen. Bitte melde dich bei uns, wenn du mehr brauchst."

@@ -8,6 +8,7 @@ Du brauchst dafür ein Konto als Administrator.
 - [Anmeldungen verwalten](#anmeldungen-verwalten)
 - [Besuchern schreiben](#besuchern-schreiben)
 - [Liste für den Einlass drucken](#liste-für-den-einlass-drucken)
+- [Gästeliste für den Veranstalter](#gästeliste-für-den-veranstalter)
 - [Was Besucher erleben](#was-besucher-erleben)
 - [Alle Shortcodes](#alle-shortcodes)
 
@@ -109,6 +110,27 @@ Kästchen zum Abhaken. Unter *Stand* siehst du, wie aktuell der Ausdruck ist.
 
 Die Liste enthält Namen und Kontaktdaten. Lass sie nicht offen liegen, und
 vernichte sie nach dem Konzert.
+
+## Gästeliste für den Veranstalter
+
+Der Veranstalter kann die Besucher und die Warteliste selbst ansehen und
+ausdrucken, ohne Konto in WordPress. Er sieht nur Namen und Plätze, keine
+Kontaktdaten, und kann nichts ändern.
+
+1. Öffne die *Anmeldungen* des Konzerts und klicke unter *Gästeliste für den
+   Veranstalter* auf *Link erstellen*.
+2. Kopiere den Link und schick ihn dem Veranstalter.
+
+- **Der Link ist geheim:** Wer ihn hat, sieht die Namen. Schick ihn nur an den
+  Veranstalter.
+- **In falsche Hände geraten?** Mit *Link ersetzen* gibt es einen neuen, und der
+  alte funktioniert sofort nicht mehr. Mit *Link abschalten* gibt es keinen mehr.
+- **Ablauf:** 7 Tage nach dem Konzert funktioniert der Link nicht mehr. Bekommt
+  das Konzert danach ein neues Datum, erstelle einen neuen Link. Verschiebst du
+  es vorher, gilt der alte Link weiter.
+- **Hinweis für Besucher:** Solange es den Link gibt, steht im Anmeldeformular,
+  dass der Veranstalter Namen und Plätze sieht. Erstelle ihn deshalb am besten,
+  bevor du die Anmeldung öffnest.
 
 ## Was Besucher erleben
 

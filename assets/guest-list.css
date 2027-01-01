@@ -1,0 +1,84 @@
+/* The organizer's guest list: a page without the theme. */
+body {
+	background: #fff;
+	color: #1a1a1a;
+	font: 1rem/1.5 system-ui, sans-serif;
+	margin: 0;
+}
+
+main {
+	margin: 0 auto;
+	max-width: 40rem;
+	padding: 1.5rem 1rem;
+}
+
+h1 {
+	line-height: 1.2;
+	margin: 0 0 0.5rem;
+	overflow-wrap: anywhere;
+}
+
+h2 {
+	break-after: avoid;
+	margin: 2rem 0 0.5rem;
+}
+
+table {
+	border-collapse: collapse;
+	width: 100%;
+}
+
+th,
+td {
+	border-bottom: 1px solid #ccc;
+	overflow-wrap: anywhere;
+	padding: 0.5rem;
+	text-align: start;
+}
+
+.seats {
+	text-align: end;
+	width: 5rem;
+}
+
+tr {
+	break-inside: avoid;
+}
+
+button {
+	font: inherit;
+	padding: 0.5rem 1rem;
+}
+
+.note {
+	color: #555;
+	font-size: 0.875rem;
+	margin-top: 2rem;
+}
+
+.print-only {
+	display: none;
+}
+
+.box {
+	border: 1px solid #000;
+	display: inline-block;
+	height: 1em;
+	width: 1em;
+}
+
+@media print {
+	main {
+		max-width: none;
+		padding: 0;
+	}
+
+	.no-print {
+		display: none;
+	}
+
+	.print-only {
+		display: table-cell;
+		width: 2rem;
+	}
+}

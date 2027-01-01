@@ -40,6 +40,7 @@ add_action(
 		$emails  = new \NaadManager\EmailNotifier();
 		$service = new \NaadManager\RegistrationService( $emails );
 		( new \NaadManager\PublicPages( $service ) )->register();
+		( new \NaadManager\GuestList( $service ) )->register();
 
 		if ( is_admin() ) {
 			add_action(

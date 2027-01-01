@@ -81,12 +81,33 @@ class AdminScreensTest extends QueueTestCase {
 
 	public function all_actions(): array {
 		$cases = array();
-		foreach ( array( 'concerts' => array( 'save_concert', 'delete_concert', 'add_registration', 'cancel_registration', 'email_visitors' ), 'venues' => array( 'save_venue', 'delete_venue' ) ) as $screen => $actions ) {
+		foreach ( array( 'concerts' => array( 'save_concert', 'delete_concert', 'add_registration', 'cancel_registration', 'email_visitors', 'create_guest_list', 'remove_guest_list' ), 'venues' => array( 'save_venue', 'delete_venue' ) ) as $screen => $actions ) {
 			foreach ( $actions as $action ) {
 				$cases[ $action ] = array( $screen, $action );
 			}
 		}
 		return $cases;
+	}
+
+	public function test_guest_list_link_is_created_replaced_and_switched_off() {
+		$concert = $this->concert( $this->venue( 5 ) );
+		$token   = static fn() => Concerts::find( $concert )->guest_list_token;
+		$_GET    = array( 'view' => 'registrations', 'id' => (string) $concert );
+
+		$this->assertStringContainsString( 'link_created', $this->submit( $this->concerts, 'create_guest_list', $concert, array() ) );
+		$first = $token();
+		$this->assertNotNull( $first );
+		$this->assertStringContainsString( $first, $this->render( $this->concerts ) );
+
+		$this->submit( $this->concerts, 'create_guest_list', $concert, array() );
+		$this->assertNotNull( $token() );
+		$this->assertNotSame( $first, $token() );
+
+		$this->assertStringContainsString( 'link_removed', $this->submit( $this->concerts, 'remove_guest_list', $concert, array() ) );
+		$this->assertNull( $token() );
+
+		// Deleted in another tab: an error, not "the link is ready".
+		$this->assertNull( $this->submit( $this->concerts, 'create_guest_list', 999999, array() ) );
 	}
 
 	public function test_add_venue_and_concert() {

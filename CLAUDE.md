@@ -47,7 +47,7 @@ Documentation is part of every change, not a later step. Update it together with
   - Cancel any registration (confirmed or overflow), then promote overflow head(s) in `queue_pos` order that fully fit into the free capacity. **Strict FIFO, head blocks**: if the head doesn't fit, stop — do not skip ahead to a smaller registration behind it. Freed seats may sit empty until a big-enough gap opens.
   - Capacity changes (venue edited, concert moved): promote if there is more room; if there is less, keep confirmed registrations and warn the admin. See "Capacity changes" in architecture.md.
   - Fire notifications on every promotion.
-  - All of this lives in `RegistrationService`; never change registrations or existing concerts elsewhere. After saving a venue's capacity, call `venue_capacity_changed()`.
+  - All of this lives in `RegistrationService`; never change registrations or existing concerts elsewhere (only `GuestList` sets its own `guest_list_token`). After saving a venue's capacity, call `venue_capacity_changed()`.
 - **Cancellation link**: personal `cancel_token` per registration; opening the link must not cancel, only a POST with a nonce does.
 - **Notifications** go through a notifier interface implemented with `wp_mail()`, never called directly from business logic, so they are unit-testable with a mock. No direct MailPoet dependency, and never add concert visitors to a MailPoet list.
 - **Public pages** are shortcodes, independent of theme and page builder (the site uses Elementor). Theming is a separate activity, see docs/theming.md.

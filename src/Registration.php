@@ -29,6 +29,18 @@ final class Registration {
 	/** When the visitor registered, in UTC as Y-m-d H:i:s. */
 	public string $created_at;
 
+	/**
+	 * For finding people quickly at the door.
+	 *
+	 * @param self[] $registrations Registrations.
+	 * @return self[]
+	 */
+	public static function sort_by_name( array $registrations ): array {
+		usort( $registrations, static fn( self $a, self $b ): int => strnatcasecmp( remove_accents( $a->name ), remove_accents( $b->name ) ) ?: $a->queue_pos <=> $b->queue_pos );
+
+		return $registrations;
+	}
+
 	public static function from_row( object $row ): self {
 		$registration               = new self();
 		$registration->id           = (int) $row->id;

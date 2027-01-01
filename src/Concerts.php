@@ -15,7 +15,7 @@ defined( 'ABSPATH' ) || exit;
  */
 final class Concerts {
 
-	private const SELECT = 'SELECT c.id, c.venue_id, c.name, c.event_date, c.registration_open, v.name AS venue_name, v.address AS venue_address, v.capacity,
+	private const SELECT = 'SELECT c.id, c.venue_id, c.name, c.event_date, c.registration_open, c.guest_list_token, v.name AS venue_name, v.address AS venue_address, v.capacity,
 		(SELECT COALESCE(SUM(r.seats), 0) FROM %i r WHERE r.concert_id = c.id AND r.status = \'confirmed\') AS confirmed_seats,
 		(SELECT COUNT(*) FROM %i r WHERE r.concert_id = c.id AND r.status = \'overflow\') AS waiting
 		FROM %i c JOIN %i v ON v.id = c.venue_id ';
