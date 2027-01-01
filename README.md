@@ -28,6 +28,9 @@ This plugin is built agentically with Claude Code. See
 The planned theme change for the website is described in
 [docs/theming.md](docs/theming.md).
 
+How to use the plugin in WordPress is explained in German in
+[docs/anleitung.md](docs/anleitung.md).
+
 Open topics are collected in [docs/roadmap.md](docs/roadmap.md).
 
 ### Local environment

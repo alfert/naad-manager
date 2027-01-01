@@ -8,6 +8,14 @@ NAAD Manager is a WordPress plugin for concert/venue management for a small amat
 
 Open topics are in `docs/roadmap.md`; the theme change is planned in `docs/theming.md`. When a roadmap topic is done, remove it there and document the result in `docs/architecture.md`.
 
+## Documentation
+
+Documentation is part of every change, not a later step. Update it together with the code:
+
+- `docs/anleitung.md`: user guide for the band, in German with "Du" and without technical terms. Update it when screens, button names, shortcodes, emails or rules that users notice change.
+- The Help tab on the concerts screen (`ConcertsScreen::add_help()`): update it when shortcodes change.
+- `docs/architecture.md`: design decisions and rules. `docs/roadmap.md`: open topics. `README.md`: setup and commands for developers.
+
 ## Commands
 
 - `npm start` / `npm stop`: dev site on http://localhost:8888 plus Mailpit (caught mail) on http://localhost:8025.

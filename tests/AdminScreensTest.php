@@ -312,6 +312,22 @@ class AdminScreensTest extends QueueTestCase {
 		$this->assertMatchesRegularExpression( '/naad-group naad-no-print"><h2>Cancelled/', $html, 'Cancelled registrations are not printed.' );
 	}
 
+	public function test_help_and_guide_describe_every_shortcode() {
+		global $shortcode_tags;
+		set_current_screen( 'toplevel_page_naad-concerts' );
+		$this->concerts->add_help();
+		$help  = get_current_screen()->get_help_tab( 'naad-shortcodes' )['content'];
+		$guide = file_get_contents( dirname( __DIR__ ) . '/docs/anleitung.md' );
+		set_current_screen( 'front' );
+
+		$shortcodes = preg_grep( '/^naad_/', array_keys( $shortcode_tags ) );
+		$this->assertCount( 3, $shortcodes );
+		foreach ( $shortcodes as $shortcode ) {
+			$this->assertStringContainsString( "[{$shortcode}]", $help );
+			$this->assertStringContainsString( "[{$shortcode}]", $guide );
+		}
+	}
+
 	public function test_confirmed_are_sorted_by_name_and_waiting_by_queue() {
 		$concert = $this->concert( $this->venue( 4 ) );
 		foreach ( array( 'Zoe', 'émile', 'Anna', 'Frida', 'Walter', 'Berta' ) as $i => $name ) {

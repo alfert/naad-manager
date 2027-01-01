@@ -38,6 +38,7 @@ final class ConcertsScreen extends Screen {
 		$title = __( 'Concerts', 'naad-manager' );
 		$hook  = add_menu_page( $title, $title, self::CAPABILITY, self::PAGE, array( $this, 'render' ), 'dashicons-tickets-alt', 26 );
 		add_action( "load-{$hook}", array( $this, 'handle_request' ) );
+		add_action( "load-{$hook}", array( $this, 'add_help' ) );
 		add_action(
 			'admin_enqueue_scripts',
 			static function ( string $current ) use ( $hook ) {
@@ -46,6 +47,28 @@ final class ConcertsScreen extends Screen {
 				}
 			}
 		);
+	}
+
+	/** The shortcodes, in the Help tab at the top right. */
+	public function add_help(): void {
+		$shortcodes = array(
+			'[naad_concerts]'                 => __( 'Upcoming concerts', 'naad-manager' ),
+			'[naad_concerts limit="3"]'       => __( 'Only the next three concerts', 'naad-manager' ),
+			'[naad_concerts show="past"]'     => __( 'Past concerts', 'naad-manager' ),
+			'[naad_concerts show="all" from="2027-01-01" to="2027-12-31"]' => __( 'All concerts in a period', 'naad-manager' ),
+			'[naad_registration]'             => __( 'Registration for the concert chosen in the list', 'naad-manager' ),
+			'[naad_registration concert="3"]' => __( 'Registration for one concert; its number is in the list below', 'naad-manager' ),
+			'[naad_cancellation]'             => __( 'Cancellation with the link from the email', 'naad-manager' ),
+		);
+
+		$html = '<p>' . esc_html__( 'Put these shortcodes on your pages:', 'naad-manager' ) . '</p><ul>';
+		foreach ( $shortcodes as $shortcode => $description ) {
+			$html .= '<li><code>' . esc_html( $shortcode ) . '</code><br>' . esc_html( $description ) . '</li>';
+		}
+		$html .= '</ul><p>' . esc_html__( 'Then choose the pages for registration and cancellation:', 'naad-manager' )
+			. ' <a href="' . esc_url( admin_url( 'options-reading.php' ) ) . '">' . esc_html__( 'Choose pages', 'naad-manager' ) . '</a></p>';
+
+		get_current_screen()->add_help_tab( array( 'id' => 'naad-shortcodes', 'title' => __( 'Shortcodes', 'naad-manager' ), 'content' => $html ) );
 	}
 
 	protected static function url( array $query = array() ): string {
@@ -338,7 +361,7 @@ final class ConcertsScreen extends Screen {
 			return;
 		}
 
-		$this->table_start( array( __( 'Name', 'naad-manager' ), __( 'Date', 'naad-manager' ), __( 'Venue', 'naad-manager' ), __( 'Seats taken', 'naad-manager' ), __( 'Waiting list', 'naad-manager' ), __( 'Registration', 'naad-manager' ), __( 'Actions', 'naad-manager' ) ) );
+		$this->table_start( array( __( 'No.', 'naad-manager' ), __( 'Name', 'naad-manager' ), __( 'Date', 'naad-manager' ), __( 'Venue', 'naad-manager' ), __( 'Seats taken', 'naad-manager' ), __( 'Waiting list', 'naad-manager' ), __( 'Registration', 'naad-manager' ), __( 'Actions', 'naad-manager' ) ) );
 		foreach ( $concerts as $concert ) {
 			$id    = (int) $concert->id;
 			$links = array(
@@ -346,7 +369,7 @@ final class ConcertsScreen extends Screen {
 				__( 'Edit', 'naad-manager' )          => self::url( array( 'view' => 'edit', 'id' => $id ) ),
 				__( 'Delete', 'naad-manager' )        => self::url( array( 'view' => 'delete', 'id' => $id ) ),
 			);
-			echo '<tr><td><strong>' . esc_html( $concert->name ) . '</strong></td><td>' . esc_html( Concerts::date( $concert ) ) . '</td><td>' . esc_html( $concert->venue_name ) . '</td>'
+			echo '<tr><td>' . $id . '</td><td><strong>' . esc_html( $concert->name ) . '</strong></td><td>' . esc_html( Concerts::date( $concert ) ) . '</td><td>' . esc_html( $concert->venue_name ) . '</td>'
 				. '<td>' . esc_html( $this->seats_taken( $concert ) ) . '</td><td>' . (int) $concert->waiting . '</td>'
 				. '<td>' . ( Concerts::is_open( $concert ) ? esc_html__( 'open', 'naad-manager' ) : esc_html__( 'closed', 'naad-manager' ) ) . '</td>'
 				. '<td>' . $this->links( $links ) . '</td></tr>'; // phpcs:ignore WordPress.Security.EscapeOutput -- escaped in links().
